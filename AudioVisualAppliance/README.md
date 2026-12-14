@@ -7,7 +7,7 @@ Version: 0.0.1
 An audio-visual appliance is a device that displays, captures, transmits, or receives audio or video.  Audio-visual appliances may be fixed in place or may be able to be moved from one space to another. They may require an electrical supply that may be supplied either by an electrical circuit or provided from a local battery source. Audio-visual appliances may be connected to data circuits including specialist circuits for audio visual purposes only.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.S4BLDG/AudioVisualAppliance/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.S4BLDG/AudioVisualAppliance/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.S4BLDG/blob/master/AudioVisualAppliance/doc/spec.md)
 

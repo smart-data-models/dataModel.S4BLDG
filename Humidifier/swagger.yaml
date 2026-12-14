@@ -1,52 +1,156 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Humidifier: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Humidifier/model.yaml#/Humidifier"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/Humidifier/swagger.yaml
 info:
-  description:  |
-    A humidifier is a device that adds moisture into the air.
   title: Humidifier
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Humidifier
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Humidifier/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Humidifier/examples/example-normalized.jsonld"
+  description: A humidifier is a device that adds moisture into the air.
+  version: 0.0.1
+externalDocs:
+  description: Humidifier data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/Humidifier
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getHumidifierEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Humidifier
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Humidifier'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/Humidifier/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Humidifier:ac37f3cb-91a4-420a-bf0c-0b9e7e172521
+                    type: Humidifier
+                    application: Trafficway
+                    internalControl: circuit
+                    nominalAirFlowRate: 0.5067643159622129
+                    nominalMoistureGain: 0.6949833248374234
+                    waterRequirement: 0.006912028133186698
+                    weight: 0.0357306217024943
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:09a4b404-f422-4f1c-b53e-23fabedd21c7
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:dea722e2-f244-4618-bd6d-40a74f6053c7
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:7d1ab6f4-93d8-45f1-8075-e07d9f0a92ab
+                    - urn:ngsi-ld:System:97c9fe52-5019-4f15-9e09-b74248a9e008
+                    - urn:ngsi-ld:System:4adb71a2-0ae3-4ecc-9d29-9e913f5cb577
+                    hasManufacturer: Humidifier Company Inc.
+                    hasModel: Humidifier 0.1.2
+                    dateCreated: '2023-01-26T01:28:19Z'
+                    dateModified: '2023-01-26T00:58:24Z'
+                    source: Import
+                    name: Humidifier
+                    alternateName: Humidifier type 2
+                    description: Humidifier of limited Humidifier types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/Humidifier/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Humidifier:7535836f-92b5-4489-b99c-424fab29c039
+                    type: Humidifier
+                    application:
+                      type: Property
+                      value: payment
+                    internalControl:
+                      type: Property
+                      value: national
+                    nominalAirFlowRate:
+                      type: Property
+                      unitCode: m3/s
+                      observedAt: '2023-01-25T23:50:20Z'
+                      value: 0.6517710650891719
+                    nominalMoistureGain:
+                      type: Property
+                      unitCode: kg/s
+                      observedAt: '2023-01-26T00:47:56Z'
+                      value: 0.7521424188536304
+                    waterRequirement:
+                      type: Property
+                      unitCode: m3/s
+                      observedAt: '2023-01-26T04:16:30Z'
+                      value: 0.37658219788129976
+                    weight:
+                      type: Property
+                      unitCode: g
+                      observedAt: '2023-01-25T20:12:20Z'
+                      value: 0.348798884385924
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:89364634-51b8-4628-b785-be02d50d9653
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:748df8f3-6595-4591-bc38-4e393a942194
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:45f04a26-3ae7-4a68-a960-4e4c9667bbb8
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:b619039a-e060-41ce-8e61-cdbc63e86287
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:94b68acc-bf31-40d7-a089-1172ff14240a
+                    hasManufacturer:
+                      type: Property
+                      value: Humidifier Company Inc.
+                    hasModel:
+                      type: Property
+                      value: Humidifier 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-25T19:33:58Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-26T04:06:21Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: Humidifier
+                    alternateName:
+                      type: Property
+                      value: Humidifier type 2
+                    description:
+                      type: Property
+                      value: Humidifier of limited Humidifier types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    Humidifier:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/Humidifier/model.yaml#/Humidifier

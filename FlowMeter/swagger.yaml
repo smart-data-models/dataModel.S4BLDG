@@ -1,52 +1,132 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    FlowMeter: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/FlowMeter/model.yaml#/FlowMeter"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/FlowMeter/swagger.yaml
 info:
-  description:  |
-    A flow meter is a device that is used to measure the flow rate in a system.
   title: FlowMeter
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - FlowMeter
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/FlowMeter/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/FlowMeter/examples/example-normalized.jsonld"
+  description: A flow meter is a device that is used to measure the flow rate in a system.
+  version: 0.0.1
+externalDocs:
+  description: FlowMeter data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/FlowMeter
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getFlowMeterEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - FlowMeter
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/FlowMeter'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/FlowMeter/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:FlowMeter:80e2aa80-f309-4039-8a6d-e39445aa1d72
+                    type: FlowMeter
+                    readOutType: Spain
+                    remoteReading: false
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:a8241df5-decd-47d3-83fb-23ac625a5690
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:c6fb3c72-03ea-4973-afbc-63d75c005d24
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:7f0a0811-c372-43d3-93a0-2463af245196
+                    - urn:ngsi-ld:System:55220a1b-f36b-4042-9257-2d8d390ac500
+                    - urn:ngsi-ld:System:d38d8eeb-5579-431a-b41a-f3807b340ebd
+                    hasManufacturer: FlowMeter Company Inc.
+                    hasModel: FlowMeter 0.1.2
+                    dateCreated: '2023-01-26T02:02:47Z'
+                    dateModified: '2023-01-26T06:34:10Z'
+                    source: Import
+                    name: FlowMeter
+                    alternateName: FlowMeter type 2
+                    description: FlowMeter of limited FlowMeter types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/FlowMeter/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:FlowMeter:fc7e5dc8-7e06-4327-a444-5b6832467810
+                    type: FlowMeter
+                    readOutType:
+                      type: Property
+                      value: website
+                    remoteReading:
+                      type: Property
+                      value: true
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:9da65e0c-7b0c-4d62-99bc-1cb6926749e4
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:5199f09c-629d-48ca-9b21-7d3c2800f97f
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:2b39227b-b691-4558-9d43-3e5f8b7b632e
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:35f88756-6caf-44fa-becb-aff4e2b182be
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:01dd4075-26b6-4124-a486-0ee36e31dfd1
+                    hasManufacturer:
+                      type: Property
+                      value: FlowMeter Company Inc.
+                    hasModel:
+                      type: Property
+                      value: FlowMeter 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-25T21:08:36Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-25T14:28:39Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: FlowMeter
+                    alternateName:
+                      type: Property
+                      value: FlowMeter type 2
+                    description:
+                      type: Property
+                      value: FlowMeter of limited FlowMeter types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    FlowMeter:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/FlowMeter/model.yaml#/FlowMeter

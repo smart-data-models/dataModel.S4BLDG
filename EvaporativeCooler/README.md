@@ -7,7 +7,7 @@ Version: 0.0.1
 An evaporative cooler is a device that cools air by saturating it with water vapor.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.S4BLDG/EvaporativeCooler/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.S4BLDG/EvaporativeCooler/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.S4BLDG/blob/master/EvaporativeCooler/doc/spec.md)
 

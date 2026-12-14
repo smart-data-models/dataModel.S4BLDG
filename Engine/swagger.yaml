@@ -1,52 +1,128 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Engine: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Engine/model.yaml#/Engine"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/Engine/swagger.yaml
 info:
-  description:  |
-    An engine is a device that converts fuel into mechanical energy through combustion.
   title: Engine
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Engine
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Engine/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Engine/examples/example-normalized.jsonld"
+  description: An engine is a device that converts fuel into mechanical energy through combustion.
+  version: 0.0.1
+externalDocs:
+  description: Engine data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/Engine
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getEngineEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Engine
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Engine'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/Engine/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Engine:2151d525-b608-42c7-9fb7-878a90d0dc9d
+                    type: Engine
+                    energySource: Electronics & Health
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:21ee1467-3690-4e04-9199-08647e69c7da
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:d7215722-2428-4d4f-8554-c45675ab0585
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:c47e92e7-3110-433c-8dfb-d0c9cf916d54
+                    - urn:ngsi-ld:System:647dbda8-86b9-4a88-8a38-1b69288bd4a4
+                    - urn:ngsi-ld:System:08b67c2e-9a32-4c99-bdb6-3a3b765ce14d
+                    hasManufacturer: Engine Company Inc.
+                    hasModel: Engine 0.1.2
+                    dateCreated: '2023-01-26T03:13:30Z'
+                    dateModified: '2023-01-26T14:10:51Z'
+                    source: Import
+                    name: Engine
+                    alternateName: Engine type 2
+                    description: Engine of limited Engine types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/Engine/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Engine:c920d35c-4a53-44ba-a3d1-aa5b6335fa53
+                    type: Engine
+                    energySource:
+                      type: Property
+                      value: clicks-and-mortar
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:c0a71c4b-b58f-4c1d-9f45-aea4edfbf81c
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:94a81a63-7fa4-4c21-a848-61673bd7f88c
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:f31c4170-f77e-4f95-b42b-1cd21ef8e055
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:d45e4e4d-ed6f-485a-9cb7-9dedef98f469
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:34934d9a-5e85-4d2a-a629-95b645c2c89e
+                    hasManufacturer:
+                      type: Property
+                      value: Engine Company Inc.
+                    hasModel:
+                      type: Property
+                      value: Engine 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-25T16:26:36Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-25T19:49:05Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: Engine
+                    alternateName:
+                      type: Property
+                      value: Engine type 2
+                    description:
+                      type: Property
+                      value: Engine of limited Engine types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    Engine:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/Engine/model.yaml#/Engine

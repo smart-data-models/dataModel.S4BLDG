@@ -1,52 +1,124 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ElectricAppliance: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/ElectricAppliance/model.yaml#/ElectricAppliance"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/ElectricAppliance/swagger.yaml
 info:
-  description:  |
-    An electric appliance is a device intended for consumer usage that is powered by electricity. Electric appliances may be fixed in place or may be able to be moved from one space to another. Electric appliances require an electrical supply that may be supplied either by an electrical circuit or provided from a local battery source.
   title: ElectricAppliance
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ElectricAppliance
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/ElectricAppliance/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/ElectricAppliance/examples/example-normalized.jsonld"
+  description: An electric appliance is a device intended for consumer usage that is powered by electricity. Electric appliances may be fixed in place or may be able to be moved from one space to another. Electric appliances require an electrical supply that may be supplied either by an electrical circuit or provided from a local battery source.
+  version: 0.0.1
+externalDocs:
+  description: ElectricAppliance data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/ElectricAppliance
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getElectricApplianceEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ElectricAppliance
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ElectricAppliance'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/ElectricAppliance/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ElectricAppliance:d59d2cef-8b46-4096-9529-f69c20153cda
+                    type: ElectricAppliance
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:ff56d041-f8c4-45ce-bb80-6640726f99fc
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:9211c842-e092-4c55-b61a-8b7e70b314f0
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:1ca917af-3521-4fa1-9625-107542a9dd84
+                    - urn:ngsi-ld:System:b37bd7ae-e6e6-404b-82c9-c8490d370934
+                    - urn:ngsi-ld:System:7e7cb3ea-44f3-423b-b664-9bc52e2de492
+                    hasManufacturer: ElectricAppliance Company Inc.
+                    hasModel: ElectricAppliance 0.1.2
+                    dateCreated: '2023-01-26T06:24:09Z'
+                    dateModified: '2023-01-26T10:24:54Z'
+                    source: Import
+                    name: ElectricAppliance
+                    alternateName: ElectricAppliance type 2
+                    description: ElectricAppliance of limited ElectricAppliance types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/ElectricAppliance/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ElectricAppliance:432b9ede-40de-497c-8018-f1f99a3a83db
+                    type: ElectricAppliance
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:2f3cde5a-5d50-4a7e-9154-03e6ecbe7c76
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:4f82fb66-4142-4fb9-955c-6e96633e5221
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:1f3d76fa-fcea-4e6c-a448-ce031f17c31f
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:a65e461a-cc13-4328-8524-4c3cf19079be
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:8ff7b46e-4446-4682-9421-d6dce91a29b6
+                    hasManufacturer:
+                      type: Property
+                      value: ElectricAppliance Company Inc.
+                    hasModel:
+                      type: Property
+                      value: ElectricAppliance 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-25T20:22:32Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-25T22:18:49Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: ElectricAppliance
+                    alternateName:
+                      type: Property
+                      value: ElectricAppliance type 2
+                    description:
+                      type: Property
+                      value: ElectricAppliance of limited ElectricAppliance types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    ElectricAppliance:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/ElectricAppliance/model.yaml#/ElectricAppliance

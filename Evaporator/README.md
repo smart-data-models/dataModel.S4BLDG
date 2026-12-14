@@ -7,7 +7,7 @@ Version: 0.0.1
 An evaporator is a device in which a liquid refrigerent is vaporized and absorbs heat from the surrounding fluid.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.S4BLDG/Evaporator/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.S4BLDG/Evaporator/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.S4BLDG/blob/master/Evaporator/doc/spec.md)
 

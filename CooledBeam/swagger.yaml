@@ -1,52 +1,234 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    CooledBeam: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/CooledBeam/model.yaml#/CooledBeam"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/CooledBeam/swagger.yaml
 info:
-  description:  |
-    A cooled beam (or chilled beam) is a device typically used to cool air by circulating a fluid such as chilled water through exposed finned tubes above a space. Typically mounted overhead near or within a ceiling, the cooled beam uses convection to cool the space below it by acting as a heat sink for the naturally rising warm air of the space. Once cooled, the air naturally drops back to the floor where the cycle begins again.
   title: CooledBeam
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - CooledBeam
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/CooledBeam/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/CooledBeam/examples/example-normalized.jsonld"
+  description: A cooled beam (or chilled beam) is a device typically used to cool air by circulating a fluid such as chilled water through exposed finned tubes above a space. Typically mounted overhead near or within a ceiling, the cooled beam uses convection to cool the space below it by acting as a heat sink for the naturally rising warm air of the space. Once cooled, the air naturally drops back to the floor where the cycle begins again.
+  version: 0.0.1
+externalDocs:
+  description: CooledBeam data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/CooledBeam
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getCooledBeamEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - CooledBeam
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/CooledBeam'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/CooledBeam/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CooledBeam:82040ca8-778f-478d-a8fd-28485704919f
+                    type: CooledBeam
+                    coilLength: 0.12136965337189098
+                    coilWidth: 0.9739362570796377
+                    finishColor: deposit
+                    integratedLightingType: Metrics
+                    isFreeHanging: false
+                    nominalCoolingCapacity: 0.25517130161811685
+                    nominalHeatingCapacity: 0.979299961039553
+                    nominalReturnWaterTemperatureCooling: 0.8331575990645163
+                    nominalReturnWaterTemperatureHeating: 0.8257910510708837
+                    nominalSorroundingHumidityCooling: 0.08831404123432451
+                    nominalSorroundingTemperatureCooling: 0.8951747110468832
+                    nominalSorroundingTemperatureHeating: 0.7722529144575002
+                    nominalSupplyWaterTemperatureCooling: 0.510069259798832
+                    nominalSupplyWaterTemperatureHeating: 0.9682117435710755
+                    nominalWaterFlowCooling: 0.640621498291464
+                    nominalWaterFlowHeating: 0.3754874763938201
+                    pipeConnectionEnum: Falls
+                    waterFlowControlSystemType: Forks
+                    waterPressureMax: 0.6809509740238233
+                    waterPressureMin: 0.3372474470208946
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:29882bc5-9d20-4d25-b276-5bdf4f6981e1
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:13d83cbf-6e67-4d40-85da-46a7032fbde9
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:dfeed4f8-88d6-4475-89b3-71faa705f8a4
+                    - urn:ngsi-ld:System:23813ba9-d7b1-475b-b245-c32d08798cc3
+                    - urn:ngsi-ld:System:daa546ea-d20c-4761-98b2-e17e050b4625
+                    hasManufacturer: CooledBeam Company Inc.
+                    hasModel: CooledBeam 0.1.2
+                    dateCreated: '2023-01-26T05:29:03Z'
+                    dateModified: '2023-01-26T10:03:56Z'
+                    source: Import
+                    name: CooledBeam
+                    alternateName: CooledBeam type 2
+                    description: CooledBeam of limited CooledBeam types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/CooledBeam/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CooledBeam:baa66543-6434-4e28-8e85-20b2b260d404
+                    type: CooledBeam
+                    coilLength:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-25T18:59:14Z'
+                      value: 0.45413352830053977
+                    coilWidth:
+                      type: Property
+                      unitCode: m
+                      observedAt: '2023-01-26T07:44:01Z'
+                      value: 0.2692385089640058
+                    finishColor:
+                      type: Property
+                      value: indigo
+                    integratedLightingType:
+                      type: Property
+                      value: Graphical User Interface
+                    isFreeHanging:
+                      type: Property
+                      value: false
+                    nominalCoolingCapacity:
+                      type: Property
+                      unitCode: J/s
+                      observedAt: '2023-01-26T09:40:29Z'
+                      value: 0.3030442126473498
+                    nominalHeatingCapacity:
+                      type: Property
+                      unitCode: J/s
+                      observedAt: '2023-01-26T02:43:04Z'
+                      value: 0.7091959285173477
+                    nominalReturnWaterTemperatureCooling:
+                      type: Property
+                      unitCode: K
+                      observedAt: '2023-01-26T10:09:02Z'
+                      value: 0.4048762377790246
+                    nominalReturnWaterTemperatureHeating:
+                      type: Property
+                      unitCode: K
+                      observedAt: '2023-01-26T08:24:33Z'
+                      value: 0.33261295327987683
+                    nominalSorroundingHumidityCooling:
+                      type: Property
+                      unitCode: K
+                      observedAt: '2023-01-26T12:36:33Z'
+                      value: 0.5632800434491262
+                    nominalSorroundingTemperatureCooling:
+                      type: Property
+                      unitCode: K
+                      observedAt: '2023-01-26T11:31:42Z'
+                      value: 0.47265451181389695
+                    nominalSorroundingTemperatureHeating:
+                      type: Property
+                      unitCode: K
+                      observedAt: '2023-01-25T18:37:57Z'
+                      value: 0.18090042184548072
+                    nominalSupplyWaterTemperatureCooling:
+                      type: Property
+                      unitCode: K
+                      observedAt: '2023-01-25T21:17:20Z'
+                      value: 0.9122743224756777
+                    nominalSupplyWaterTemperatureHeating:
+                      type: Property
+                      unitCode: K
+                      observedAt: '2023-01-25T17:52:00Z'
+                      value: 0.9207552089629301
+                    nominalWaterFlowCooling:
+                      type: Property
+                      unitCode: m3/s
+                      observedAt: '2023-01-25T15:05:33Z'
+                      value: 0.06592489938443258
+                    nominalWaterFlowHeating:
+                      type: Property
+                      unitCode: m3/s
+                      observedAt: '2023-01-26T13:42:04Z'
+                      value: 0.3446198206084118
+                    pipeConnectionEnum:
+                      type: Property
+                      value: SSL
+                    waterFlowControlSystemType:
+                      type: Property
+                      value: supply-chains
+                    waterPressureMax:
+                      type: Property
+                      unitCode: N/m2
+                      observedAt: '2023-01-25T17:35:39Z'
+                      value: 0.8610847602415933
+                    waterPressureMin:
+                      type: Property
+                      unitCode: N/m2
+                      observedAt: '2023-01-26T03:28:09Z'
+                      value: 0.9088584704707019
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:6689ca11-b361-48b4-950d-07edf1182e97
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:2e350952-8c19-46a2-a2c2-8d30c54d03cb
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:cf124c7e-8f71-424a-93b5-64643c889f30
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:a72f7b54-3f5c-4b66-9463-f20f7127cff6
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:ce488063-f9a9-44c4-ac0f-f79e2977a2d4
+                    hasManufacturer:
+                      type: Property
+                      value: CooledBeam Company Inc.
+                    hasModel:
+                      type: Property
+                      value: CooledBeam 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-25T23:43:55Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-25T20:21:43Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: CooledBeam
+                    alternateName:
+                      type: Property
+                      value: CooledBeam type 2
+                    description:
+                      type: Property
+                      value: CooledBeam of limited CooledBeam types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    CooledBeam:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/CooledBeam/model.yaml#/CooledBeam

@@ -7,7 +7,7 @@ Version: 0.0.1
 An electric motor is an engine that is a machine for converting electrical energy into mechanical energy.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.S4BLDG/ElectricMotor/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.S4BLDG/ElectricMotor/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.S4BLDG/blob/master/ElectricMotor/doc/spec.md)
 

@@ -1,52 +1,134 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    AudioVisualAppliance: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/AudioVisualAppliance/model.yaml#/AudioVisualAppliance"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/AudioVisualAppliance/swagger.yaml
 info:
-  description:  |
-    An audio-visual appliance is a device that displays, captures, transmits, or receives audio or video.  Audio-visual appliances may be fixed in place or may be able to be moved from one space to another. They may require an electrical supply that may be supplied either by an electrical circuit or provided from a local battery source. Audio-visual appliances may be connected to data circuits including specialist circuits for audio visual purposes only.
   title: AudioVisualAppliance
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - AudioVisualAppliance
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/AudioVisualAppliance/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/AudioVisualAppliance/examples/example-normalized.jsonld"
+  description: An audio-visual appliance is a device that displays, captures, transmits, or receives audio or video.  Audio-visual appliances may be fixed in place or may be able to be moved from one space to another. They may require an electrical supply that may be supplied either by an electrical circuit or provided from a local battery source. Audio-visual appliances may be connected to data circuits including specialist circuits for audio visual purposes only.
+  version: 0.0.1
+externalDocs:
+  description: AudioVisualAppliance data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/AudioVisualAppliance
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAudioVisualApplianceEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AudioVisualAppliance
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AudioVisualAppliance'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/AudioVisualAppliance/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AudioVisualAppliance:a41d1d73-322a-464e-880e-8f2f99f6deb7
+                    type: AudioVisualAppliance
+                    audioVolume: 0.45106111153820727
+                    mediaSource: eco-centric
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:8c627932-e06a-4ae9-b789-0021e562a215
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:16c0c4e6-09aa-4086-98ca-5ef2f437274f
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:1729ff5f-82ab-4a44-9cd1-a4c90bf0b4d9
+                    - urn:ngsi-ld:System:0520a884-f15e-44ba-bcee-55ef83c76303
+                    - urn:ngsi-ld:System:a94cf276-f44e-4b67-a98d-de563723f919
+                    hasManufacturer: AudioVisualAppliance Company Inc.
+                    hasModel: AudioVisualAppliance 0.1.2
+                    dateCreated: '2023-01-25T19:10:42Z'
+                    dateModified: '2023-01-26T02:18:21Z'
+                    source: Import
+                    name: AudioVisualAppliance
+                    alternateName: AudioVisualAppliance type 2
+                    description: AudioVisualAppliance of limited AudioVisualAppliance types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/AudioVisualAppliance/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AudioVisualAppliance:5a3581a9-8282-4896-9b4d-fa504ab5b521
+                    type: AudioVisualAppliance
+                    audioVolume:
+                      type: Property
+                      unitCode: watts
+                      observedAt: '2023-01-26T03:27:08Z'
+                      value: 0.5554214508770069
+                    mediaSource:
+                      type: Property
+                      value: Cambridgeshire
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:d8d8ebe8-1ace-4416-bd78-27c7da946369
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:63dae1f5-8a50-4827-b54f-e2414f37e25b
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:78a298bd-06b7-463a-9b71-e7639da4a4cd
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:cc6fdf1e-6a7d-4105-9ecc-767efaf48d91
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:5ba5bb3a-f4c8-4070-9135-127d7bd968fe
+                    hasManufacturer:
+                      type: Property
+                      value: AudioVisualAppliance Company Inc.
+                    hasModel:
+                      type: Property
+                      value: AudioVisualAppliance 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-25T18:02:34Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-25T21:12:54Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: AudioVisualAppliance
+                    alternateName:
+                      type: Property
+                      value: AudioVisualAppliance type 2
+                    description:
+                      type: Property
+                      value: AudioVisualAppliance of limited AudioVisualAppliance types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    AudioVisualAppliance:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/AudioVisualAppliance/model.yaml#/AudioVisualAppliance

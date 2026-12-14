@@ -1,52 +1,164 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Condenser: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Condenser/model.yaml#/Condenser"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/Condenser/swagger.yaml
 info:
-  description:  |
-    A condenser is a device that is used to dissipate heat, typically by condensing a substance such as a refrigerant from its gaseous to its liquid state.
   title: Condenser
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Condenser
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Condenser/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Condenser/examples/example-normalized.jsonld"
+  description: A condenser is a device that is used to dissipate heat, typically by condensing a substance such as a refrigerant from its gaseous to its liquid state.
+  version: 0.0.1
+externalDocs:
+  description: Condenser data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/Condenser
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getCondenserEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Condenser
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Condenser'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/Condenser/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Condenser:2adcb166-23ce-4061-8062-952d5f2402b9
+                    type: Condenser
+                    externalSurfaceArea: 0.18804655027013273
+                    internalRefrigerantVolume: 0.1588694072031649
+                    internalSurfaceArea: 0.884829655411807
+                    internalWaterVolume: 0.7576300292464242
+                    nominalHeatTransferArea: 0.04220384603580274
+                    nominalHeatTransferCoefficient: 0.4901767947128819
+                    refrigerantClass: Barbados
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:7ba37c8a-b348-4fc5-8191-22dbe255c23e
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:f9999243-09ea-40b2-892a-63bfd9062a09
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:374a6c1e-348f-46a2-824d-616554f66351
+                    - urn:ngsi-ld:System:0bd6a865-18bc-40a2-b1cf-64af77762cee
+                    - urn:ngsi-ld:System:e8c3da85-a230-40e1-832c-e03b342a1160
+                    hasManufacturer: Condenser Company Inc.
+                    hasModel: Condenser 0.1.2
+                    dateCreated: '2023-01-25T15:55:59Z'
+                    dateModified: '2023-01-26T06:49:28Z'
+                    source: Import
+                    name: Condenser
+                    alternateName: Condenser type 2
+                    description: Condenser of limited Condenser types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/Condenser/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Condenser:290f1265-1ded-4706-b549-43d7ddcaa239
+                    type: Condenser
+                    externalSurfaceArea:
+                      type: Property
+                      unitCode: m2
+                      observedAt: '2023-01-26T11:04:44Z'
+                      value: 0.3471102075551651
+                    internalRefrigerantVolume:
+                      type: Property
+                      unitCode: m3
+                      observedAt: '2023-01-26T10:30:09Z'
+                      value: 0.696994206179287
+                    internalSurfaceArea:
+                      type: Property
+                      unitCode: m2
+                      observedAt: '2023-01-25T14:42:31Z'
+                      value: 0.7522617883905902
+                    internalWaterVolume:
+                      type: Property
+                      unitCode: m3
+                      observedAt: '2023-01-26T09:25:42Z'
+                      value: 0.5807649609435256
+                    nominalHeatTransferArea:
+                      type: Property
+                      unitCode: m2
+                      observedAt: '2023-01-26T05:15:12Z'
+                      value: 0.6105994546410142
+                    nominalHeatTransferCoefficient:
+                      type: Property
+                      unitCode: Kelvin
+                      observedAt: '2023-01-25T14:28:56Z'
+                      value: 0.17023310849677553
+                    refrigerantClass:
+                      type: Property
+                      value: Generic Metal Pants
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:b7d758c3-cd93-4ce4-a414-28e5a714b67c
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:9d98233b-6df5-418e-b43c-5f98c921296f
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:6ba8c28a-2ebf-4a11-ba34-b7d778896bf9
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:3f480247-b6e3-4cc3-89e1-5c1f88507e48
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:645beb56-0f95-4b35-a0ed-56d848e575f1
+                    hasManufacturer:
+                      type: Property
+                      value: Condenser Company Inc.
+                    hasModel:
+                      type: Property
+                      value: Condenser 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-25T22:14:26Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-26T02:56:43Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: Condenser
+                    alternateName:
+                      type: Property
+                      value: Condenser type 2
+                    description:
+                      type: Property
+                      value: Condenser of limited Condenser types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    Condenser:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/Condenser/model.yaml#/Condenser

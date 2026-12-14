@@ -1,52 +1,124 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    FlowInstrument: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/FlowInstrument/model.yaml#/FlowInstrument"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/FlowInstrument/swagger.yaml
 info:
-  description:  |
-    A flow instrument reads and displays the value of a particular property of a system at a point, or displays the difference in the value of a property between two points.  Instrumentation is typically for the purpose of determining the value of the property at a point in time. It is not the purpose of an instrument to record or integrate the values over time (although they may be connected to recording devices that do perform such a function). This entity provides for all forms of mechanical flow instrument (thermometers, pressure gauges etc.) and electrical flow instruments (ammeters, voltmeters etc.)
   title: FlowInstrument
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - FlowInstrument
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/FlowInstrument/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/FlowInstrument/examples/example-normalized.jsonld"
+  description: A flow instrument reads and displays the value of a particular property of a system at a point, or displays the difference in the value of a property between two points.  Instrumentation is typically for the purpose of determining the value of the property at a point in time. It is not the purpose of an instrument to record or integrate the values over time (although they may be connected to recording devices that do perform such a function). This entity provides for all forms of mechanical flow instrument (thermometers, pressure gauges etc.) and electrical flow instruments (ammeters, voltmeters etc.)
+  version: 0.0.1
+externalDocs:
+  description: FlowInstrument data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/FlowInstrument
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getFlowInstrumentEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - FlowInstrument
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/FlowInstrument'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/FlowInstrument/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:FlowInstrument:d447c3e2-3835-4bb9-80a3-8d4701a1396b
+                    type: FlowInstrument
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:0f95033a-db7c-4b6d-879a-60c29086ed63
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:cc0d4687-1f82-4e06-af21-c305c5002e8c
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:52a46d2f-3cb0-4dd0-ba5a-3c250d549475
+                    - urn:ngsi-ld:System:cd0c8606-a259-4a7b-ba37-5c7f482c48ac
+                    - urn:ngsi-ld:System:313373da-fa79-43b3-8fbb-84cb2cd36777
+                    hasManufacturer: FlowInstrument Company Inc.
+                    hasModel: FlowInstrument 0.1.2
+                    dateCreated: '2023-01-25T21:58:25Z'
+                    dateModified: '2023-01-25T20:06:56Z'
+                    source: Import
+                    name: FlowInstrument
+                    alternateName: FlowInstrument type 2
+                    description: FlowInstrument of limited FlowInstrument types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/FlowInstrument/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:FlowInstrument:410ba33d-1e01-45cd-aff7-00e43a13b5a3
+                    type: FlowInstrument
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:3a053b81-b006-4f1c-8ece-a0b6ac287370
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:9e9a65e8-d47d-4a86-ab3b-f27e71079999
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:079c7aa5-a497-4294-97ce-d74d1f342d5f
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:300fb87b-d35b-409b-8201-96368defed80
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:7a99376b-7a65-45e5-8b81-515c9d9676ac
+                    hasManufacturer:
+                      type: Property
+                      value: FlowInstrument Company Inc.
+                    hasModel:
+                      type: Property
+                      value: FlowInstrument 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-25T16:30:30Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-26T10:36:54Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: FlowInstrument
+                    alternateName:
+                      type: Property
+                      value: FlowInstrument type 2
+                    description:
+                      type: Property
+                      value: FlowInstrument of limited FlowInstrument types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    FlowInstrument:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/FlowInstrument/model.yaml#/FlowInstrument

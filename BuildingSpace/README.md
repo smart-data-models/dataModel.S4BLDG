@@ -7,7 +7,7 @@ Version: 0.0.1
 An entity used to define the physical spaces of the building. A building space contains devices or building objects.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.S4BLDG/BuildingSpace/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.S4BLDG/BuildingSpace/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.S4BLDG/blob/master/BuildingSpace/doc/spec.md)
 

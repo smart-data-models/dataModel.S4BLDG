@@ -1,52 +1,144 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    SwitchingDevice: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/SwitchingDevice/model.yaml#/SwitchingDevice"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/SwitchingDevice/swagger.yaml
 info:
-  description:  |
-    A switch is used in a cable distribution system (electrical circuit) to control or modulate the flow of electricity.  Switches include those used for electrical power, communications, audio-visual, or other distribution system types as determined by the available ports.
   title: SwitchingDevice
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - SwitchingDevice
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/SwitchingDevice/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/SwitchingDevice/examples/example-normalized.jsonld"
+  description: A switch is used in a cable distribution system (electrical circuit) to control or modulate the flow of electricity.  Switches include those used for electrical power, communications, audio-visual, or other distribution system types as determined by the available ports.
+  version: 0.0.1
+externalDocs:
+  description: SwitchingDevice data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/SwitchingDevice
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getSwitchingDeviceEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - SwitchingDevice
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/SwitchingDevice'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/SwitchingDevice/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SwitchingDevice:00b594ac-3494-4b6f-8a5b-c4882d204cae
+                    type: SwitchingDevice
+                    hasLock: true
+                    isIlluminated: false
+                    legend: collaborative
+                    numberOfGangs: 0.541629847213168
+                    switchFunction: Bermudian Dollar customarily known as Bermuda Dollar
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:1bd1de21-886b-4ddb-9330-64c8e5a08f50
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:1caf12ed-a715-4d64-bec7-a325e6d6b0dd
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:9d61eceb-dc6f-4bfd-8068-218f5999f951
+                    - urn:ngsi-ld:System:0e6df523-0bcf-4433-b7ea-edc645e46410
+                    - urn:ngsi-ld:System:749d7847-f7f9-42a7-b3aa-8be01f7f2892
+                    hasManufacturer: SwitchingDevice Company Inc.
+                    hasModel: SwitchingDevice 0.1.2
+                    dateCreated: '2023-01-25T22:22:20Z'
+                    dateModified: '2023-01-26T04:25:27Z'
+                    source: Import
+                    name: SwitchingDevice
+                    alternateName: SwitchingDevice type 2
+                    description: SwitchingDevice of limited SwitchingDevice types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/SwitchingDevice/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SwitchingDevice:89173dc8-f726-4b8f-81dc-37dcc5d475f0
+                    type: SwitchingDevice
+                    hasLock:
+                      type: Property
+                      value: false
+                    isIlluminated:
+                      type: Property
+                      value: false
+                    legend:
+                      type: Property
+                      value: back up
+                    numberOfGangs:
+                      type: Property
+                      value: 0.5828729445432342
+                    switchFunction:
+                      type: Property
+                      value: West Virginia
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:beccbf7b-2aa0-4dc1-adf3-42054cc2e91e
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:61dd8c81-0312-45b3-9124-b583cb813cdf
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:11496c39-7ff1-49ea-8a5c-5bc46ecd6d51
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:93fc5f6f-03b4-4f6c-a339-8cb30d5a504d
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:3ca1ea38-b73c-4731-aaa1-0c050dac66a9
+                    hasManufacturer:
+                      type: Property
+                      value: SwitchingDevice Company Inc.
+                    hasModel:
+                      type: Property
+                      value: SwitchingDevice 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-26T01:16:50Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-26T03:54:22Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: SwitchingDevice
+                    alternateName:
+                      type: Property
+                      value: SwitchingDevice type 2
+                    description:
+                      type: Property
+                      value: SwitchingDevice of limited SwitchingDevice types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    SwitchingDevice:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/SwitchingDevice/model.yaml#/SwitchingDevice

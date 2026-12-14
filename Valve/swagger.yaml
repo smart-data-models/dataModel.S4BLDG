@@ -1,52 +1,166 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Valve: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Valve/model.yaml#/Valve"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/Valve/swagger.yaml
 info:
-  description:  |
-    A valve is used in a building services piping distribution system to control or modulate the flow of the fluid.
   title: Valve
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Valve
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Valve/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Valve/examples/example-normalized.jsonld"
+  description: A valve is used in a building services piping distribution system to control or modulate the flow of the fluid.
+  version: 0.0.1
+externalDocs:
+  description: Valve data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/Valve
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getValveEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Valve
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Valve'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/Valve/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Valve:5606802d-9bfc-41f4-b6cb-7a2dc52214ea
+                    type: Valve
+                    closeOffRating: 0.9792941241344664
+                    flowCoefficient: 0.825533650257277
+                    size: 0.7178529493113952
+                    testPressure: 0.9690729968605641
+                    valveMechanism: Greece
+                    valveOperation: auxiliary
+                    valvePattern: Consultant
+                    workingPressure: 0.8773888966189294
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:c2e1097b-602a-49ef-b81e-73687c4868b3
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:663b3745-acf8-4b86-ab69-693afe57cf2c
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:9ec35827-e00f-461e-8f22-5cd758f7f7f6
+                    - urn:ngsi-ld:System:aac7e87c-55fe-4c45-88aa-1cb36e3512f9
+                    - urn:ngsi-ld:System:a4adbc73-68e8-43c6-b366-adc5ffb0e4f8
+                    hasManufacturer: Valve Company Inc.
+                    hasModel: Valve 0.1.2
+                    dateCreated: '2023-01-25T17:39:28Z'
+                    dateModified: '2023-01-26T11:24:20Z'
+                    source: Import
+                    name: Valve
+                    alternateName: Valve type 2
+                    description: Valve of limited Valve types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/Valve/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Valve:ca643e8d-ccbe-4bc2-a132-c5a51578501a
+                    type: Valve
+                    closeOffRating:
+                      type: Property
+                      unitCode: N/m2
+                      observedAt: '2023-01-25T21:38:33Z'
+                      value: 0.4968075534065832
+                    flowCoefficient:
+                      type: Property
+                      unitCode: NA
+                      observedAt: '2023-01-26T07:44:38Z'
+                      value: 0.3336750880832986
+                    size:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-26T10:49:30Z'
+                      value: 0.686759934652535
+                    testPressure:
+                      type: Property
+                      unitCode: N/m2
+                      observedAt: '2023-01-26T10:54:40Z'
+                      value: 0.2729778598678245
+                    valveMechanism:
+                      type: Property
+                      value: SSL
+                    valveOperation:
+                      type: Property
+                      value: navigate
+                    valvePattern:
+                      type: Property
+                      value: Central
+                    workingPressure:
+                      type: Property
+                      unitCode: N/m2
+                      observedAt: '2023-01-26T10:53:59Z'
+                      value: 0.9890036767805558
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:ef5535ea-a226-4e13-ad18-534fe0998b5e
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:269255de-ebf6-4014-b255-7769687247ae
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:3199df5c-0c82-41fa-8c1c-450850408792
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:756104c3-38c5-400b-9598-4a604d9415e1
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:e8b9c356-91e3-4ff9-a98c-5bcae397ed67
+                    hasManufacturer:
+                      type: Property
+                      value: Valve Company Inc.
+                    hasModel:
+                      type: Property
+                      value: Valve 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-25T16:14:40Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-26T03:09:51Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: Valve
+                    alternateName:
+                      type: Property
+                      value: Valve type 2
+                    description:
+                      type: Property
+                      value: Valve of limited Valve types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    Valve:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/Valve/model.yaml#/Valve

@@ -1,52 +1,192 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Tank: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Tank/model.yaml#/Tank"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/Tank/swagger.yaml
 info:
-  description:  |
-    A tank is a vessel or container in which a fluid or gas is stored for later use.
   title: Tank
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Tank
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Tank/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Tank/examples/example-normalized.jsonld"
+  description: A tank is a vessel or container in which a fluid or gas is stored for later use.
+  version: 0.0.1
+externalDocs:
+  description: Tank data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/Tank
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getTankEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Tank
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Tank'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/Tank/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Tank:7a5293bf-87b8-4768-8c25-56bcbfa91649
+                    type: Tank
+                    accessType: Auto Loan Account
+                    effectiveCapacity: 0.6627329008534851
+                    endShapeType: Union
+                    firstCurvatureRadius: 0.6799132713266423
+                    nominalDepth: 0.07530609187652448
+                    nominalLengthOrDiameter: 0.1950493997985394
+                    nominalVolumetricCapacity: 0.6494794060427406
+                    nominalWidthOrDiameter: 0.2734692629974923
+                    numberOfSections: 0.3094855572354859
+                    operatingWeight: 0.3055837938759739
+                    patternType: Investment Account
+                    secondCurvatureRadius: 0.0019846058153857316
+                    storageType: Investor
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:ffcd7e11-7c74-45f3-8f5a-3310ababddc8
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:c2540316-a0c2-4363-93b7-e49ab5ed3b2f
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:aae7e0b6-0256-4c58-a3ee-4989bdc205da
+                    - urn:ngsi-ld:System:857551fc-8a05-4052-9269-8193f148ff2c
+                    - urn:ngsi-ld:System:e4e88c0a-d78a-4bfd-a76b-af72e518a66e
+                    hasManufacturer: Tank Company Inc.
+                    hasModel: Tank 0.1.2
+                    dateCreated: '2023-01-26T12:03:34Z'
+                    dateModified: '2023-01-25T16:27:50Z'
+                    source: Import
+                    name: Tank
+                    alternateName: Tank type 2
+                    description: Tank of limited Tank types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/Tank/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Tank:3d8b578c-7201-4bf4-bd7f-4aa1d9f5d298
+                    type: Tank
+                    accessType:
+                      type: Property
+                      value: solid state
+                    effectiveCapacity:
+                      type: Property
+                      unitCode: m3.B
+                      observedAt: '2023-01-26T08:12:59Z'
+                      value: 0.30258616298480145
+                    endShapeType:
+                      type: Property
+                      value: Well
+                    firstCurvatureRadius:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-26T08:09:31Z'
+                      value: 0.1755132773764223
+                    nominalDepth:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-26T09:14:29Z'
+                      value: 0.005463727391297302
+                    nominalLengthOrDiameter:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-25T17:31:47Z'
+                      value: 0.1263533877303663
+                    nominalVolumetricCapacity:
+                      type: Property
+                      unitCode: m3
+                      observedAt: '2023-01-26T01:49:01Z'
+                      value: 0.26912875201450304
+                    nominalWidthOrDiameter:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-25T23:31:21Z'
+                      value: 0.7148569363985878
+                    numberOfSections:
+                      type: Property
+                      value: 0.4947989850793809
+                    operatingWeight:
+                      type: Property
+                      unitCode: g
+                      observedAt: '2023-01-26T07:09:35Z'
+                      value: 0.3475732824316351
+                    patternType:
+                      type: Property
+                      value: Checking Account
+                    secondCurvatureRadius:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-26T05:30:46Z'
+                      value: 0.16951688752044902
+                    storageType:
+                      type: Property
+                      value: generate
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:862ca318-44c7-49b8-b0ca-74e1a829af60
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:4b8fd30b-21ae-4587-beaa-21783322f1a8
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:b8611055-a97b-4d01-8cd6-dd7f7931aa2a
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:1f9ab32d-3414-46a9-9bc9-b3f1d1b2c750
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:30979e9d-79b3-4285-ab23-addd0bdb63ef
+                    hasManufacturer:
+                      type: Property
+                      value: Tank Company Inc.
+                    hasModel:
+                      type: Property
+                      value: Tank 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-25T19:22:34Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-25T19:58:46Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: Tank
+                    alternateName:
+                      type: Property
+                      value: Tank type 2
+                    description:
+                      type: Property
+                      value: Tank of limited Tank types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    Tank:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/Tank/model.yaml#/Tank
