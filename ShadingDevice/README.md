@@ -7,7 +7,7 @@ Version: 0.0.1
 Shading devices are purpose built devices to protect from the sunlight, from natural light, or screening them from view. Shading devices can form part of the facade or can be mounted inside the building, they can be fixed or operable.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.S4BLDG/ShadingDevice/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.S4BLDG/ShadingDevice/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.S4BLDG/blob/master/ShadingDevice/doc/spec.md)
 

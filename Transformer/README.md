@@ -7,7 +7,7 @@ Version: 0.0.1
 A transformer is an inductive stationary device that transfers electrical energy from one circuit to another.  Transformer is used to transform electric power; conversion of electric signals for other purposes is handled at other entities: Controller converts arbitrary signals, AudioVisualAppliance converts signals for audio or video streams, and CommunicationsAppliance converts signals for data or other communications usage.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.S4BLDG/Transformer/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.S4BLDG/Transformer/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.S4BLDG/blob/master/Transformer/doc/spec.md)
 

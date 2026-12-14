@@ -7,7 +7,7 @@ Version: 0.0.1
 A solar device converts solar radiation into other energy such as electric current or thermal energy.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.S4BLDG/SolarDevice/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.S4BLDG/SolarDevice/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.S4BLDG/blob/master/SolarDevice/doc/spec.md)
 

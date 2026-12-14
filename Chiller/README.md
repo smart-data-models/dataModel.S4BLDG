@@ -7,7 +7,7 @@ Version: 0.0.1
 A chiller is a device used to remove heat from a liquid via a vapor-compression or absorption refrigeration cycle to cool a fluid, typically water or a mixture of water and glycol. The chilled fluid is then used to cool and dehumidify air in a building.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.S4BLDG/Chiller/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.S4BLDG/Chiller/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.S4BLDG/blob/master/Chiller/doc/spec.md)
 

@@ -7,7 +7,7 @@ Version: 0.0.1
 An electric flow storage device is a device in which electrical energy is stored and from which energy may be progressively released.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.S4BLDG/ElectricFlowStorageDevice/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.S4BLDG/ElectricFlowStorageDevice/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.S4BLDG/blob/master/ElectricFlowStorageDevice/doc/spec.md)
 

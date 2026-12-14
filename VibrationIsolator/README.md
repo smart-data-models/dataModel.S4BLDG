@@ -7,7 +7,7 @@ Version: 0.0.1
 A vibration isolator is a device used to minimize the effects of vibration transmissibility in a building.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.S4BLDG/VibrationIsolator/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.S4BLDG/VibrationIsolator/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.S4BLDG/blob/master/VibrationIsolator/doc/spec.md)
 

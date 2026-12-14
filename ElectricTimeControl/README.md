@@ -7,7 +7,7 @@ Version: 0.0.1
 An electric time control is a device that applies control to the provision or flow of electrical energy over time.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.S4BLDG/ElectricTimeControl/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.S4BLDG/ElectricTimeControl/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.S4BLDG/blob/master/ElectricTimeControl/doc/spec.md)
 
