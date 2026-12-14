@@ -1,52 +1,132 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Actuator: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Actuator/model.yaml#/Actuator"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/Actuator/swagger.yaml
 info:
-  description:  |
-    An actuator is a mechanical device for moving or controlling a mechanism or system. An actuator takes energy, usually created by air, electricity, or liquid, and converts that into some kind of motion.
   title: Actuator
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Actuator
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Actuator/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Actuator/examples/example-normalized.jsonld"
+  description: An actuator is a mechanical device for moving or controlling a mechanism or system. An actuator takes energy, usually created by air, electricity, or liquid, and converts that into some kind of motion.
+  version: 0.0.1
+externalDocs:
+  description: Actuator data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/Actuator
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getActuatorEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Actuator
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Actuator'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/Actuator/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Actuator:306d626a-32fa-43a4-b9f0-ea70b87cf65a
+                    type: Actuator
+                    failPosition: back up
+                    manualOverride: true
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:5f91e381-c6ae-435e-92fc-167556af51e9
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:d1e6f1f1-ffb2-48ff-9375-9392a14dfeda
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:723bf2c4-1838-4140-bb6d-fa1f11b61344
+                    - urn:ngsi-ld:System:87c9718f-06ec-4d7e-8813-539ed94152c5
+                    - urn:ngsi-ld:System:546ffdb7-1fbf-4f21-af57-ecc6a245b68a
+                    hasManufacturer: Actuator Company Inc.
+                    hasModel: Actuator 0.1.2
+                    dateCreated: '2023-01-26T05:42:38Z'
+                    dateModified: '2023-01-25T16:12:27Z'
+                    source: Import
+                    name: Actuator
+                    alternateName: Actuator type 2
+                    description: Actuator of limited Actuator types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/Actuator/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Actuator:5b863181-8df8-445f-af71-9ac7b91390df
+                    type: Actuator
+                    failPosition:
+                      type: Property
+                      value: leading-edge
+                    manualOverride:
+                      type: Property
+                      value: true
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:c03e390f-cde4-494f-bbe8-f09c4480151c
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:7101210f-7d8d-4f0a-98f2-b9ff70bff4f0
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:2d4ca6e0-52fc-4176-9cc7-43fd3ce0230d
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:80abce5e-3292-4432-aef1-d7982d090051
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:c6e1a0ce-73b7-48f9-9aa0-1c9d38720364
+                    hasManufacturer:
+                      type: Property
+                      value: Actuator Company Inc.
+                    hasModel:
+                      type: Property
+                      value: Actuator 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-25T16:34:55Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-25T18:21:38Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: Actuator
+                    alternateName:
+                      type: Property
+                      value: Actuator type 2
+                    description:
+                      type: Property
+                      value: Actuator of limited Actuator types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    Actuator:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/Actuator/model.yaml#/Actuator

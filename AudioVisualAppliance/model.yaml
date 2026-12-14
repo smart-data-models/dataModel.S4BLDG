@@ -1,40 +1,40 @@
 AudioVisualAppliance:
-  description: 'An audio-visual appliance is a device that displays, captures, transmits, or receives audio or video.  Audio-visual appliances may be fixed in place or may be able to be moved from one space to another. They may require an electrical supply that may be supplied either by an electrical circuit or provided from a local battery source. Audio-visual appliances may be connected to data circuits including specialist circuits for audio visual purposes only.'
+  description: An audio-visual appliance is a device that displays, captures, transmits, or receives audio or video.  Audio-visual appliances may be fixed in place or may be able to be moved from one space to another. They may require an electrical supply that may be supplied either by an electrical circuit or provided from a local battery source. Audio-visual appliances may be connected to data circuits including specialist circuits for audio visual purposes only.
   properties:
     address:
       description: The mailing address
       properties:
         addressCountry:
-          description: 'The country. For example, Spain'
+          description: The country. For example, Spain
           type: string
           x-ngsi:
             model: https://schema.org/addressCountry
             type: Property
         addressLocality:
-          description: 'The locality in which the street address is, and which is in the region'
+          description: The locality in which the street address is, and which is in the region
           type: string
           x-ngsi:
             model: https://schema.org/addressLocality
             type: Property
         addressRegion:
-          description: 'The region in which the locality is, and which is in the country'
+          description: The region in which the locality is, and which is in the country
           type: string
           x-ngsi:
             model: https://schema.org/addressRegion
             type: Property
         district:
-          description: 'A district is a type of administrative division that, in some countries, is managed by the local government'
+          description: A district is a type of administrative division that, in some countries, is managed by the local government
           type: string
           x-ngsi:
             type: Property
         postOfficeBoxNumber:
-          description: 'The post office box number for PO box addresses. For example, 03578'
+          description: The post office box number for PO box addresses. For example, 03578
           type: string
           x-ngsi:
             model: https://schema.org/postOfficeBoxNumber
             type: Property
         postalCode:
-          description: 'The postal code. For example, 24004'
+          description: The postal code. For example, 24004
           type: string
           x-ngsi:
             model: https://schema.org/https://schema.org/postalCode
@@ -66,10 +66,11 @@ AudioVisualAppliance:
         model: https://schema.org/Text
         type: Property
     audioVolume:
-      description: 'Indicates discrete audio volume levels and corresponding sound power offsets, if applicable. Missing values may be interpolated. Measured in watts'
+      description: Indicates discrete audio volume levels and corresponding sound power offsets, if applicable. Missing values may be interpolated. Measured in watts
       type: number
       x-ngsi:
         type: Property
+        units: watts
     dataProvider:
       description: A sequence of characters identifying the provider of the harmonised data entity
       type: string
@@ -93,12 +94,12 @@ AudioVisualAppliance:
       x-ngsi:
         type: Property
     hasManufacturer:
-      description: 'A relationship identifying the manufacturer of an entity (e.g., device). The value is expected to be a string or a string with language tag'
+      description: A relationship identifying the manufacturer of an entity (e.g., device). The value is expected to be a string or a string with language tag
       type: string
       x-ngsi:
         type: Property
     hasModel:
-      description: 'A relationship identifying the model of an entity (e.g., device). The value is expected to be a string or a string with language tag'
+      description: A relationship identifying the model of an entity (e.g., device). The value is expected to be a string or a string with language tag
       type: string
       x-ngsi:
         type: Property
@@ -118,7 +119,7 @@ AudioVisualAppliance:
             type: Property
       description: Unique identifier of the entity
       x-ngsi:
-        type: Property
+        type: Relationship
     isContainedInBuildingSpace:
       anyOf:
         - description: Identifier format of any NGSI entity
@@ -135,7 +136,7 @@ AudioVisualAppliance:
             type: Property
       description: An entity used to define the physical spaces of the building. A building space contains devices or building objects. (BuildingSpace)
       x-ngsi:
-        type: Property
+        type: Relationship
     isContainedInPhysicalObject:
       anyOf:
         - description: Identifier format of any NGSI entity
@@ -152,7 +153,7 @@ AudioVisualAppliance:
             type: Property
       description: Any Object that has a proper space region.  (Definition extracted from DUL ontology) (PhysicalObject)
       x-ngsi:
-        type: Property
+        type: Relationship
     isSubSystemOf:
       description: A reference to a system(s) that this Physical Object is part of
       items:
@@ -169,27 +170,33 @@ AudioVisualAppliance:
             type: string
             x-ngsi:
               type: Property
-        description: Unique identifier of the entity
+        description: The class of systems, i.e., systems virtually isolated from the environment, whose behaviour and interactions with the environment are modeled. Systems can be connected to other systems. Connected systems interact in some ways. Systems can also have subsystems. Properties of subsystems somehow contribute to the properties of the supersystem. (System)
         x-ngsi:
-          type: Property
+          type: Relationship
       type: array
       x-ngsi:
         type: Relationship
     location:
-      description: 'Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon'
+      description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
       oneOf:
         - description: Geojson reference to the item. Point
           properties:
             bbox:
+              description: BBox of the  Point
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Point
               items:
                 type: number
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Point
@@ -204,11 +211,15 @@ AudioVisualAppliance:
         - description: Geojson reference to the item. LineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the LineString
               items:
                 items:
                   type: number
@@ -216,6 +227,8 @@ AudioVisualAppliance:
                 type: array
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - LineString
@@ -230,11 +243,15 @@ AudioVisualAppliance:
         - description: Geojson reference to the item. Polygon
           properties:
             bbox:
+              description: BBox coordinates of the Polygon
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Polygon
               items:
                 items:
                   items:
@@ -244,6 +261,8 @@ AudioVisualAppliance:
                 minItems: 4
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Polygon
@@ -258,17 +277,23 @@ AudioVisualAppliance:
         - description: Geojson reference to the item. MultiPoint
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MulitPoint
               items:
                 items:
                   type: number
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPoint
@@ -283,11 +308,15 @@ AudioVisualAppliance:
         - description: Geojson reference to the item. MultiLineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MultiLineString
               items:
                 items:
                   items:
@@ -297,6 +326,8 @@ AudioVisualAppliance:
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiLineString
@@ -316,6 +347,7 @@ AudioVisualAppliance:
               minItems: 4
               type: array
             coordinates:
+              description: Coordinates of the MultiPolygon
               items:
                 items:
                   items:
@@ -327,6 +359,8 @@ AudioVisualAppliance:
                   type: array
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPolygon
@@ -368,7 +402,7 @@ AudioVisualAppliance:
               type: Property
         description: Unique identifier of the entity
         x-ngsi:
-          type: Property
+          type: Relationship
       type: array
       x-ngsi:
         type: Property
@@ -385,7 +419,7 @@ AudioVisualAppliance:
       x-ngsi:
         type: Property
     source:
-      description: 'A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object'
+      description: A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object
       type: string
       x-ngsi:
         type: Property
@@ -400,8 +434,8 @@ AudioVisualAppliance:
     - id
     - type
   type: object
-  x-derived-from: "https://saref.etsi.org/saref4bldg/v1.1.2/#s4bldg:AudioVisualAppliance"
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2022 Contributors to Smart Data Models Program'
+  x-derived-from: https://saref.etsi.org/saref4bldg/v1.1.2/#s4bldg:AudioVisualAppliance
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.S4BLDG/blob/master/AudioVisualAppliance/LICENSE.md
   x-model-schema: https://smart-data-models.github.com/dataModel.SAREF4BLDG/AudioVisualAppliance/schema.json
   x-model-tags: SAREF AudioVisualAppliance

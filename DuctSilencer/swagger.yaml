@@ -1,52 +1,182 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    DuctSilencer: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/DuctSilencer/model.yaml#/DuctSilencer"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/DuctSilencer/swagger.yaml
 info:
-  description:  |
-    A duct silencer is a device that is typically installed inside a duct distribution system for the purpose of reducing the noise levels from air movement, fan noise, etc. in the adjacent space or downstream of the duct silencer device.
   title: DuctSilencer
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - DuctSilencer
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/DuctSilencer/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/DuctSilencer/examples/example-normalized.jsonld"
+  description: A duct silencer is a device that is typically installed inside a duct distribution system for the purpose of reducing the noise levels from air movement, fan noise, etc. in the adjacent space or downstream of the duct silencer device.
+  version: 0.0.1
+externalDocs:
+  description: DuctSilencer data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/DuctSilencer
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getDuctSilencerEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - DuctSilencer
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/DuctSilencer'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/DuctSilencer/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:DuctSilencer:439e7a92-6ff4-4b8b-94fa-cefa9b8cc9a2
+                    type: DuctSilencer
+                    airFlowRateMax: 0.1608748792870458
+                    airFlowRateMin: 0.5144201035637935
+                    hasExteriorInsulation: true
+                    hydraulicDiameter: 0.655988670157379
+                    length: 0.6761801102701772
+                    operationTemperatureMax: 0.9108707788637439
+                    operationTemperatureMin: 0.38034850956825317
+                    weight: 0.3440451194010431
+                    workingPressureMax: 0.4689060124065172
+                    workingPressureMin: 0.6786833167445696
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:35cd1a8e-8ad6-4cd0-9a0c-4270a9cf8680
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:3ba75bf1-2b1d-4988-bf7d-2000b44b87ab
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:7dd27551-56f1-4c2b-b094-f490114a721e
+                    - urn:ngsi-ld:System:b6550f33-a522-4632-81e4-dcd4c08d3229
+                    - urn:ngsi-ld:System:68691c7c-07b2-4009-ae84-c326a9e32071
+                    hasManufacturer: DuctSilencer Company Inc.
+                    hasModel: DuctSilencer 0.1.2
+                    dateCreated: '2023-01-26T11:03:15Z'
+                    dateModified: '2023-01-26T06:10:02Z'
+                    source: Import
+                    name: DuctSilencer
+                    alternateName: DuctSilencer type 2
+                    description: DuctSilencer of limited DuctSilencer types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/DuctSilencer/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:DuctSilencer:f2f44b77-d3ee-4ab4-bd1a-1c476f674549
+                    type: DuctSilencer
+                    airFlowRateMax:
+                      type: Property
+                      unitCode: m3/s
+                      observedAt: '2023-01-25T19:54:39Z'
+                      value: 0.5746033930246481
+                    airFlowRateMin:
+                      type: Property
+                      unitCode: m3/s
+                      observedAt: '2023-01-25T21:24:51Z'
+                      value: 0.6010968836956997
+                    hasExteriorInsulation:
+                      type: Property
+                      value: true
+                    hydraulicDiameter:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-25T17:57:38Z'
+                      value: 0.6623416028707915
+                    length:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-25T15:21:41Z'
+                      value: 0.9676732407508329
+                    operationTemperatureMax:
+                      type: Property
+                      unitCode: K
+                      observedAt: '2023-01-26T11:39:38Z'
+                      value: 0.56707910867758
+                    operationTemperatureMin:
+                      type: Property
+                      unitCode: K
+                      observedAt: '2023-01-26T09:06:00Z'
+                      value: 0.7219158816538178
+                    weight:
+                      type: Property
+                      unitCode: g
+                      observedAt: '2023-01-25T21:05:44Z'
+                      value: 0.6644043164355533
+                    workingPressureMax:
+                      type: Property
+                      unitCode: N/m2
+                      observedAt: '2023-01-26T04:07:57Z'
+                      value: 0.058329572403388985
+                    workingPressureMin:
+                      type: Property
+                      unitCode: N/m2
+                      observedAt: '2023-01-25T23:17:06Z'
+                      value: 0.10711886041657781
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:0addac31-ddff-4a11-97a1-e9411907e554
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:ac4f9960-3415-4943-a490-81859df172a4
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:a182c79d-ec15-4bfb-9b22-b0db74eac23e
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:f429ad1b-2285-441f-9305-8de0017d3b4c
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:d1dfe74b-ef79-4c61-be03-d1617663f8c4
+                    hasManufacturer:
+                      type: Property
+                      value: DuctSilencer Company Inc.
+                    hasModel:
+                      type: Property
+                      value: DuctSilencer 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-26T01:07:55Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-26T12:16:22Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: DuctSilencer
+                    alternateName:
+                      type: Property
+                      value: DuctSilencer type 2
+                    description:
+                      type: Property
+                      value: DuctSilencer of limited DuctSilencer types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    DuctSilencer:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/DuctSilencer/model.yaml#/DuctSilencer

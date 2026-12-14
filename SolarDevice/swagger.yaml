@@ -1,52 +1,124 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    SolarDevice: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/SolarDevice/model.yaml#/SolarDevice"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/SolarDevice/swagger.yaml
 info:
-  description:  |
-    A solar device converts solar radiation into other energy such as electric current or thermal energy.
   title: SolarDevice
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - SolarDevice
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/SolarDevice/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/SolarDevice/examples/example-normalized.jsonld"
+  description: A solar device converts solar radiation into other energy such as electric current or thermal energy.
+  version: 0.0.1
+externalDocs:
+  description: SolarDevice data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/SolarDevice
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getSolarDeviceEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - SolarDevice
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/SolarDevice'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/SolarDevice/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SolarDevice:0a31fe75-38bd-4d22-89e3-a92c79345903
+                    type: SolarDevice
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:d93dffd9-84c2-488d-8ffd-f94536f804c5
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:7c028af8-992e-4aa4-a732-9b1f645fe9a1
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:f4d59d6a-9a55-41e8-9b74-cb3a77ea7251
+                    - urn:ngsi-ld:System:702c2871-cf14-4b89-9dee-a3848eda3e67
+                    - urn:ngsi-ld:System:71958de6-470b-4195-9b02-8d204b7c7aec
+                    hasManufacturer: SolarDevice Company Inc.
+                    hasModel: SolarDevice 0.1.2
+                    dateCreated: '2023-01-26T05:35:47Z'
+                    dateModified: '2023-01-25T21:31:55Z'
+                    source: Import
+                    name: SolarDevice
+                    alternateName: SolarDevice type 2
+                    description: SolarDevice of limited SolarDevice types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/SolarDevice/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SolarDevice:f7b20374-3fff-41d2-96ea-d227a3b458cc
+                    type: SolarDevice
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:a7992d2d-19f4-4e6b-938f-9de8314e6a31
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:cd9cf384-7e05-44b2-816b-9bc094ad8423
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:fea01066-da6c-4823-8331-a7450f139df6
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:4f04da6b-d1c0-47a7-afd9-4455b3cfda01
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:353b9e43-78b1-44b7-a3e4-8f9bc523d7fc
+                    hasManufacturer:
+                      type: Property
+                      value: SolarDevice Company Inc.
+                    hasModel:
+                      type: Property
+                      value: SolarDevice 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-26T09:09:32Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-26T01:06:29Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: SolarDevice
+                    alternateName:
+                      type: Property
+                      value: SolarDevice type 2
+                    description:
+                      type: Property
+                      value: SolarDevice of limited SolarDevice types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    SolarDevice:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/SolarDevice/model.yaml#/SolarDevice

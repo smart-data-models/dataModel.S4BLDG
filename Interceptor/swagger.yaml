@@ -1,52 +1,172 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Interceptor: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Interceptor/model.yaml#/Interceptor"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/Interceptor/swagger.yaml
 info:
-  description:  |
-    An interceptor is a device designed and installed in order to separate and retain deleterious, hazardous or undesirable matter while permitting normal sewage or liquids to discharge into a collection system by gravity.
   title: Interceptor
-  version: "0.0."
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Interceptor
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Interceptor/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Interceptor/examples/example-normalized.jsonld"
+  description: An interceptor is a device designed and installed in order to separate and retain deleterious, hazardous or undesirable matter while permitting normal sewage or liquids to discharge into a collection system by gravity.
+  version: 0.0.
+externalDocs:
+  description: Interceptor data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/Interceptor
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getInterceptorEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Interceptor
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Interceptor'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/Interceptor/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Interceptor:e70382d2-800a-4b96-be2e-03cfbe37ea51
+                    type: Interceptor
+                    coverLength: 0.637563278020405
+                    coverWidth: 0.39657091750888485
+                    inletConnectionSize: 0.19141372654068167
+                    nominalBodyDepth: 0.14989240074077315
+                    nominalBodyLength: 0.06135027876899957
+                    nominalBodyWidth: 0.7029889791860054
+                    outletConnectionSize: 0.7108703974241664
+                    ventilatingPipeSize: 0.5746572805545043
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:5a19b47d-28c9-43f1-9dc1-5970e15117e5
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:676f81a5-820d-474d-991e-2b87d2acd734
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:5661f227-2a9c-49ce-a1e6-b0ac6fffdf71
+                    - urn:ngsi-ld:System:c9571a2a-2f4a-4c46-b931-0fe3489aaf15
+                    - urn:ngsi-ld:System:67c475d5-808d-4419-8c5f-1cdf158221f1
+                    hasManufacturer: Interceptor Company Inc.
+                    hasModel: Interceptor 0.1.2
+                    dateCreated: '2023-01-25T20:11:18Z'
+                    dateModified: '2023-01-26T02:38:35Z'
+                    source: Import
+                    name: Interceptor
+                    alternateName: Interceptor type 2
+                    description: Interceptor of limited Interceptor types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/Interceptor/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Interceptor:06f8171e-55bb-4229-ab9e-d558b4512982
+                    type: Interceptor
+                    coverLength:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-26T04:52:13Z'
+                      value: 0.7541861378948772
+                    coverWidth:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-26T13:23:50Z'
+                      value: 0.18581009233424606
+                    inletConnectionSize:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-26T06:33:28Z'
+                      value: 0.5362664253813387
+                    nominalBodyDepth:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-26T01:38:01Z'
+                      value: 0.8646722014120122
+                    nominalBodyLength:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-25T14:16:38Z'
+                      value: 0.9860672918739783
+                    nominalBodyWidth:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-25T19:51:23Z'
+                      value: 0.8127360894676557
+                    outletConnectionSize:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-26T04:47:21Z'
+                      value: 0.5311465588349177
+                    ventilatingPipeSize:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-26T08:31:47Z'
+                      value: 0.7111321417760854
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:21622424-25f8-4e51-b604-713fb47019ac
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:69c1fa2f-3885-434a-b3dd-b7eb481dc4be
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:ddff37fe-7866-4af8-8fb2-2961e751ede0
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:9f5fd945-9540-4ddf-8af6-9e3f51f39f90
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:f007bebb-144c-4490-975b-b14698f42f2a
+                    hasManufacturer:
+                      type: Property
+                      value: Interceptor Company Inc.
+                    hasModel:
+                      type: Property
+                      value: Interceptor 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-25T18:44:42Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-25T17:19:12Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: Interceptor
+                    alternateName:
+                      type: Property
+                      value: Interceptor type 2
+                    description:
+                      type: Property
+                      value: Interceptor of limited Interceptor types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    Interceptor:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/Interceptor/model.yaml#/Interceptor

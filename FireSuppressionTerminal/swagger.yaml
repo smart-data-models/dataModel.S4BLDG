@@ -1,52 +1,124 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    FireSuppressionTerminal: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/FireSuppressionTerminal/model.yaml#/FireSuppressionTerminal"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/FireSuppressionTerminal/swagger.yaml
 info:
-  description:  |
-    A fire suppression terminal has the purpose of delivering a fluid (gas or liquid) that will suppress a fire.  A fire suppression terminal provides for all forms of sprinkler, spreader and other form of terminal that is connected to a pipework system and intended to act in the role of suppressing a fire.
   title: FireSuppressionTerminal
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - FireSuppressionTerminal
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/FireSuppressionTerminal/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/FireSuppressionTerminal/examples/example-normalized.jsonld"
+  description: A fire suppression terminal has the purpose of delivering a fluid (gas or liquid) that will suppress a fire.  A fire suppression terminal provides for all forms of sprinkler, spreader and other form of terminal that is connected to a pipework system and intended to act in the role of suppressing a fire.
+  version: 0.0.1
+externalDocs:
+  description: FireSuppressionTerminal data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/FireSuppressionTerminal
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getFireSuppressionTerminalEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - FireSuppressionTerminal
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/FireSuppressionTerminal'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/FireSuppressionTerminal/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:FireSuppressionTerminal:c202a2c3-79a9-48a0-8492-169aa9d113e6
+                    type: FireSuppressionTerminal
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:d8c18c4d-f60d-429d-bfda-44689825a2df
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:b2875a65-7e00-4d62-a629-8231df841f27
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:a792de28-61ae-48d5-b846-600e2f5a2677
+                    - urn:ngsi-ld:System:95e1f552-83c1-44ff-b2a9-ca60dca852c4
+                    - urn:ngsi-ld:System:640d2741-287f-4634-a2b5-70ad4056c298
+                    hasManufacturer: FireSuppressionTerminal Company Inc.
+                    hasModel: FireSuppressionTerminal 0.1.2
+                    dateCreated: '2023-01-26T10:29:38Z'
+                    dateModified: '2023-01-26T10:34:00Z'
+                    source: Import
+                    name: FireSuppressionTerminal
+                    alternateName: FireSuppressionTerminal type 2
+                    description: FireSuppressionTerminal of limited FireSuppressionTerminal types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/FireSuppressionTerminal/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:FireSuppressionTerminal:252e5c25-8b52-438a-afba-8be31e98e272
+                    type: FireSuppressionTerminal
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:114ef098-ce1a-4472-9dde-920ce363a235
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:368214d7-9133-43b9-a039-cfc29a776bd3
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:b021ab2b-22e3-4138-8476-ec6b4cc3f50d
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:6463b606-5b54-4d7f-9e94-6cfd6fc02f65
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:ada26427-12e2-4d5b-ab7b-0756e7a0ab09
+                    hasManufacturer:
+                      type: Property
+                      value: FireSuppressionTerminal Company Inc.
+                    hasModel:
+                      type: Property
+                      value: FireSuppressionTerminal 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-26T00:18:51Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-26T10:04:54Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: FireSuppressionTerminal
+                    alternateName:
+                      type: Property
+                      value: FireSuppressionTerminal type 2
+                    description:
+                      type: Property
+                      value: FireSuppressionTerminal of limited FireSuppressionTerminal types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    FireSuppressionTerminal:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/FireSuppressionTerminal/model.yaml#/FireSuppressionTerminal

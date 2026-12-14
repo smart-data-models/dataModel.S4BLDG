@@ -1,52 +1,154 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    VibrationIsolator: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/VibrationIsolator/model.yaml#/VibrationIsolator"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/VibrationIsolator/swagger.yaml
 info:
-  description:  |
-    A vibration isolator is a device used to minimize the effects of vibration transmissibility in a building.
   title: VibrationIsolator
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - VibrationIsolator
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/VibrationIsolator/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/VibrationIsolator/examples/example-normalized.jsonld"
+  description: A vibration isolator is a device used to minimize the effects of vibration transmissibility in a building.
+  version: 0.0.1
+externalDocs:
+  description: VibrationIsolator data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/VibrationIsolator
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getVibrationIsolatorEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - VibrationIsolator
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/VibrationIsolator'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/VibrationIsolator/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:VibrationIsolator:cd36687d-d862-4b70-b8ed-789a16b2afec
+                    type: VibrationIsolator
+                    height: 0.38014362681889713
+                    isolatorCompressibility: 0.7634523319144405
+                    isolatorStaticDeflection: 0.7887792629834026
+                    supportedWeightMax: 0.32346503665487614
+                    vibrationTransmissibility: 0.0735805434874115
+                    hasManufacturer: VibrationIsolator Company Inc.
+                    hasModel: VibrationIsolator 0.1.2
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:e78215e8-4265-4a20-abd0-a19cbe803047
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:30fd3d36-dbea-4994-a312-a061f283886a
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:a9cb3141-21d1-41f9-882d-4e7eb5ca0538
+                    - urn:ngsi-ld:System:d34a3962-d8fc-4d65-a0d8-57d881ec9279
+                    - urn:ngsi-ld:System:c23095d2-a7c8-4920-b237-e7ae47f03451
+                    dateCreated: '2023-01-26T13:07:56Z'
+                    dateModified: '2023-01-26T06:35:21Z'
+                    source: Import
+                    name: VibrationIsolator
+                    alternateName: VibrationIsolator type 2
+                    description: VibrationIsolator of limited VibrationIsolator types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/VibrationIsolator/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:VibrationIsolator:3fef599e-57dd-4ead-b1f1-1be1acec4ed4
+                    type: VibrationIsolator
+                    height:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-26T00:57:35Z'
+                      value: 0.5291676326164039
+                    isolatorCompressibility:
+                      type: Property
+                      unitCode: NA
+                      observedAt: '2023-01-26T13:38:20Z'
+                      value: 0.0633806140666543
+                    isolatorStaticDeflection:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-26T05:45:32Z'
+                      value: 0.7015963366033574
+                    supportedWeightMax:
+                      type: Property
+                      unitCode: g
+                      observedAt: '2023-01-26T11:46:41Z'
+                      value: 0.22821941593534223
+                    vibrationTransmissibility:
+                      type: Property
+                      unitCode: NA
+                      observedAt: '2023-01-26T02:32:45Z'
+                      value: 0.5811208596388945
+                    hasManufacturer:
+                      type: Property
+                      value: VibrationIsolator Company Inc.
+                    hasModel:
+                      type: Property
+                      value: VibrationIsolator 0.1.2
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:fd49449a-d970-42ca-b1fc-76498db2246a
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:928afd04-5e3b-4626-a746-e15f82d1dd27
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:ef621e1c-9c02-4f58-9460-e9792c709c3c
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:d166189e-cc79-40a9-ad8d-9874487d095f
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:5dface3a-d991-4c63-a878-87fc9194c2a8
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-25T22:43:59Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-26T12:00:10Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: VibrationIsolator
+                    alternateName:
+                      type: Property
+                      value: VibrationIsolator type 2
+                    description:
+                      type: Property
+                      value: VibrationIsolator of limited VibrationIsolator types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    VibrationIsolator:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/VibrationIsolator/model.yaml#/VibrationIsolator

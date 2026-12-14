@@ -1,52 +1,124 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    SanitaryTerminal: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/SanitaryTerminal/model.yaml#/SanitaryTerminal"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/SanitaryTerminal/swagger.yaml
 info:
-  description:  |
-    A sanitary terminal is a fixed appliance or terminal usually supplied with water and used for drinking, cleaning or foul water disposal or that is an item of equipment directly used with such an appliance or terminal.
   title: SanitaryTerminal
-  version: "0.0."
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - SanitaryTerminal
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/SanitaryTerminal/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/SanitaryTerminal/examples/example-normalized.jsonld"
+  description: A sanitary terminal is a fixed appliance or terminal usually supplied with water and used for drinking, cleaning or foul water disposal or that is an item of equipment directly used with such an appliance or terminal.
+  version: 0.0.
+externalDocs:
+  description: SanitaryTerminal data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/SanitaryTerminal
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getSanitaryTerminalEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - SanitaryTerminal
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/SanitaryTerminal'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/SanitaryTerminal/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SanitaryTerminal:ee567cf0-7c70-4e21-8bb1-23176564eb16
+                    type: SanitaryTerminal
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:843ec523-c57f-4767-82c7-773b4d43f09c
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:1d5f831d-80b5-435c-b879-d6dc756513cf
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:5ac2c646-559f-4e5e-ad08-0cbbcf980f0a
+                    - urn:ngsi-ld:System:7dd8b72b-749a-4c8b-aca5-7540f346df24
+                    - urn:ngsi-ld:System:d41521f6-e2be-47d0-b446-dd136d978332
+                    hasManufacturer: SanitaryTerminal Company Inc.
+                    hasModel: SanitaryTerminal 0.1.2
+                    dateCreated: '2023-01-26T10:07:39Z'
+                    dateModified: '2023-01-25T16:51:50Z'
+                    source: Import
+                    name: SanitaryTerminal
+                    alternateName: SanitaryTerminal type 2
+                    description: SanitaryTerminal of limited SanitaryTerminal types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/SanitaryTerminal/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:SanitaryTerminal:8124ba72-078a-47b1-b09d-8ec4a7dc13c7
+                    type: SanitaryTerminal
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:a391c678-15b7-4570-a954-958436fbef48
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:b133d789-668b-4b6f-b42f-8906a2f30e78
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:0556162c-4448-45c2-9920-28199c38d32a
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:31b4154c-ca94-4b6d-b8f8-c29b9d6bef77
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:1e790182-a4ea-4b40-a4ab-2611b896d90b
+                    hasManufacturer:
+                      type: Property
+                      value: SanitaryTerminal Company Inc.
+                    hasModel:
+                      type: Property
+                      value: SanitaryTerminal 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-26T02:24:56Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-26T01:34:29Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: SanitaryTerminal
+                    alternateName:
+                      type: Property
+                      value: SanitaryTerminal type 2
+                    description:
+                      type: Property
+                      value: SanitaryTerminal of limited SanitaryTerminal types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    SanitaryTerminal:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/SanitaryTerminal/model.yaml#/SanitaryTerminal

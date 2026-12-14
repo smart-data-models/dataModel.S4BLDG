@@ -1,52 +1,178 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    AirToAirHeatRecovery: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/AirToAirHeatRecovery/model.yaml#/AirToAirHeatRecovery"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/AirToAirHeatRecovery/swagger.yaml
 info:
-  description:  |
-    An air-to-air heat recovery device employs a counter-flow heat exchanger between inbound and outbound air flow. It is typically used to transfer heat from warmer air in one chamber to cooler air in the second chamber (i.e., typically used to recover heat from the conditioned air being exhausted and the outside air being supplied to a building), resulting in energy savings from reduced heating (or cooling) requirements.
   title: AirToAirHeatRecovery
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - AirToAirHeatRecovery
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/AirToAirHeatRecovery/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/AirToAirHeatRecovery/examples/example-normalized.jsonld"
+  description: An air-to-air heat recovery device employs a counter-flow heat exchanger between inbound and outbound air flow. It is typically used to transfer heat from warmer air in one chamber to cooler air in the second chamber (i.e., typically used to recover heat from the conditioned air being exhausted and the outside air being supplied to a building), resulting in energy savings from reduced heating (or cooling) requirements.
+  version: 0.0.1
+externalDocs:
+  description: AirToAirHeatRecovery data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/AirToAirHeatRecovery
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAirToAirHeatRecoveryEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AirToAirHeatRecovery
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AirToAirHeatRecovery'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/AirToAirHeatRecovery/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AirToAirHeatRecovery:8c59d316-ed05-4b56-bec3-886379421239
+                    type: AirToAirHeatRecovery
+                    hasDefrost: false
+                    heatTransferTypeEnum: 24/7
+                    operationTemperatureMax: 0.8198825347384565
+                    operationTemperatureMin: 0.505815040579818
+                    primaryAirFlowRateMax: 0.2511282384018223
+                    primaryAirFlowRateMin: 0.8540184208518826
+                    secondaryAirFlowRateMax: 0.913617698002923
+                    secondaryAirFlowRateMin: 0.17456040773539583
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:018e6821-b097-4029-9cbb-207ae7e5ddca
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:ad795f1c-0754-4877-acc2-2dcc3b337edd
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:c92bd8da-e37f-4f64-989b-6007925a053b
+                    - urn:ngsi-ld:System:5642f604-3a36-49c3-b178-3e7b99eca071
+                    - urn:ngsi-ld:System:2f04039b-ef4e-4d61-8232-e786a220b927
+                    hasManufacturer: AirToAirHeatRecovery Company Inc.
+                    hasModel: AirToAirHeatRecovery 0.1.2
+                    dateCreated: '2023-01-25T18:33:19Z'
+                    dateModified: '2023-01-25T17:11:08Z'
+                    source: Import
+                    name: AirToAirHeatRecovery
+                    alternateName: AirToAirHeatRecovery type 2
+                    description: AirToAirHeatRecovery of limited AirToAirHeatRecovery types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/AirToAirHeatRecovery/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:AirToAirHeatRecovery:a8cd6aa9-dd5f-48bf-ba9f-3db11843b050
+                    type: AirToAirHeatRecovery
+                    hasDefrost:
+                      type: Property
+                      value: false
+                    heatTransferTypeEnum:
+                      type: Property
+                      value: Street
+                    operationTemperatureMax:
+                      type: Property
+                      value:
+                        unitCode: K
+                        observedAt: '2023-01-26T02:03:09Z'
+                        value: 0.09206773488147657
+                    operationTemperatureMin:
+                      type: Property
+                      value:
+                        unitCode: K
+                        observedAt: '2023-01-26T09:23:23Z'
+                        value: 0.04773015112848933
+                    primaryAirFlowRateMax:
+                      type: Property
+                      value:
+                        unitCode: m3/s
+                        observedAt: '2023-01-25T15:19:05Z'
+                        value: 0.04143347387591234
+                    primaryAirFlowRateMin:
+                      type: Property
+                      value:
+                        unitCode: m3/s
+                        observedAt: '2023-01-26T00:05:48Z'
+                        value: 0.9113949488212527
+                    secondaryAirFlowRateMax:
+                      type: Property
+                      value:
+                        unitCode: N/m2
+                        observedAt: '2023-01-26T02:57:23Z'
+                        value: 0.391335331160202
+                    secondaryAirFlowRateMin:
+                      type: Property
+                      value:
+                        unitCode: N/m2
+                        observedAt: '2023-01-26T08:54:29Z'
+                        value: 0.9115616360325159
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:f9f09bbc-27ef-4bd0-991f-6dd8720f5e7b
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:79a8986d-8526-4608-b216-ea4eb2d147ac
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:fae709e8-6311-4179-acfd-7b79e92d095c
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:4c06efa1-0d47-4a8a-a38c-d0783a106972
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:a3120479-fd3a-4a34-915c-418000e05d2b
+                    hasManufacturer:
+                      type: Property
+                      value: AirToAirHeatRecovery Company Inc.
+                    hasModel:
+                      type: Property
+                      value: AirToAirHeatRecovery 0.1.2
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        '@value': '2023-01-25T23:15:35Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        '@value': '2023-01-26T07:30:02Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: AirToAirHeatRecovery
+                    alternateName:
+                      type: Property
+                      value: AirToAirHeatRecovery type 2
+                    description:
+                      type: Property
+                      value: AirToAirHeatRecovery of limited AirToAirHeatRecovery types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    AirToAirHeatRecovery:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/AirToAirHeatRecovery/model.yaml#/AirToAirHeatRecovery

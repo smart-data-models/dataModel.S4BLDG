@@ -1,52 +1,124 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ElectricTimeControl: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/ElectricTimeControl/model.yaml#/ElectricTimeControl"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/ElectricTimeControl/swagger.yaml
 info:
-  description:  |
-    An electric time control is a device that applies control to the provision or flow of electrical energy over time.
   title: ElectricTimeControl
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ElectricTimeControl
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/ElectricTimeControl/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/ElectricTimeControl/examples/example-normalized.jsonld"
+  description: An electric time control is a device that applies control to the provision or flow of electrical energy over time.
+  version: 0.0.1
+externalDocs:
+  description: ElectricTimeControl data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/ElectricTimeControl
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getElectricTimeControlEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ElectricTimeControl
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ElectricTimeControl'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/ElectricTimeControl/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ElectricTimeControl:6916a459-16de-46e2-8b8e-b1a6cc3957c0
+                    type: ElectricTimeControl
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:460993e0-d62b-4ae6-a93a-7efc76e1786d
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:716d7b36-5c3f-455b-8109-58c73b88e732
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:a69298ce-b1f9-4a5f-b8f0-fc9df0535c17
+                    - urn:ngsi-ld:System:23e7bdbc-3aba-411e-a907-080c1218c3e6
+                    - urn:ngsi-ld:System:d7154176-b1f2-49d8-b971-f655b425666a
+                    hasManufacturer: ElectricTimeControl Company Inc.
+                    hasModel: ElectricTimeControl 0.1.2
+                    dateCreated: '2023-01-25T17:04:53Z'
+                    dateModified: '2023-01-25T15:15:34Z'
+                    source: Import
+                    name: ElectricTimeControl
+                    alternateName: ElectricTimeControl type 2
+                    description: ElectricTimeControl of limited ElectricTimeControl types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/ElectricTimeControl/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ElectricTimeControl:2100e074-fb2e-4f61-9144-47eaf606a844
+                    type: ElectricTimeControl
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:fae829a3-68da-4e9d-be41-d6b244125212
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:3394fb57-3d3c-4324-88b6-d23e0d311d50
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:6a432b40-3fe8-4d25-948f-32bd24a806be
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:6516c21d-89b8-4f64-91c3-d666d39143de
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:884033f8-57e1-45d7-aa3c-7c436a7d57e6
+                    hasManufacturer:
+                      type: Property
+                      value: ElectricTimeControl Company Inc.
+                    hasModel:
+                      type: Property
+                      value: ElectricTimeControl 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-26T01:11:02Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-26T12:05:00Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: ElectricTimeControl
+                    alternateName:
+                      type: Property
+                      value: ElectricTimeControl type 2
+                    description:
+                      type: Property
+                      value: ElectricTimeControl of limited ElectricTimeControl types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    ElectricTimeControl:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/ElectricTimeControl/model.yaml#/ElectricTimeControl

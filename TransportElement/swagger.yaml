@@ -1,52 +1,138 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    TransportElement: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/TransportElement/model.yaml#/TransportElement"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/TransportElement/swagger.yaml
 info:
-  description:  |
-    A transport element is a generalization of all transport related objects that move people, animals or goods within a building or building complex. The TransportElement defines the occurrence of a transport element. 
   title: TransportElement
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - TransportElement
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/TransportElement/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/TransportElement/examples/example-normalized.jsonld"
+  description: 'A transport element is a generalization of all transport related objects that move people, animals or goods within a building or building complex. The TransportElement defines the occurrence of a transport element. '
+  version: 0.0.1
+externalDocs:
+  description: TransportElement data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/TransportElement
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getTransportElementEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - TransportElement
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/TransportElement'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/TransportElement/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:TransportElement:e72ac644-7a22-454a-8ed2-c4e54ca2501d
+                    type: TransportElement
+                    capacityPeople: 0.23443039312764635
+                    capacityWeight: 0.40551628180906485
+                    fireExit: true
+                    hasManufacturer: TransportElement Company Inc.
+                    hasModel: TransportElement 0.1.2
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:81a9bb19-243f-4649-935b-0ae6528ececa
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:fe7970af-8d3e-4326-bff2-a96eea69a63e
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:30e83dfe-1606-4a0a-aba8-7e746aedc0c3
+                    - urn:ngsi-ld:System:9d185a4a-6a17-484d-8d2d-7f00ba505654
+                    - urn:ngsi-ld:System:82857819-a62d-4a0a-a35a-f4c65432e7ce
+                    dateCreated: '2023-01-25T19:06:08Z'
+                    dateModified: '2023-01-26T09:33:14Z'
+                    source: Import
+                    name: TransportElement
+                    alternateName: TransportElement type 2
+                    description: TransportElement of limited TransportElement types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/TransportElement/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:TransportElement:c41e2acc-4b47-4703-a669-2d70e355da7c
+                    type: TransportElement
+                    capacityPeople:
+                      type: Property
+                      value: 0.6165672857973306
+                    capacityWeight:
+                      type: Property
+                      unitCode: g
+                      observedAt: '2023-01-26T09:13:00Z'
+                      value: 0.20941132111490557
+                    fireExit:
+                      type: Property
+                      value: true
+                    hasManufacturer:
+                      type: Property
+                      value: TransportElement Company Inc.
+                    hasModel:
+                      type: Property
+                      value: TransportElement 0.1.2
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:aa3fe628-ef96-4bf6-9fd7-c3ea6250d82a
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:c07479d7-3b83-4a0d-82ce-63f76a9f0633
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:73fd8be2-d2ed-4de5-bff8-2cf0e74348ce
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:b92b21cf-fb79-4f9f-b83f-e5f3cb0d54ea
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:54de7679-42e2-40bb-b735-e09188b1d7d6
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-25T17:08:38Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-26T09:55:44Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: TransportElement
+                    alternateName:
+                      type: Property
+                      value: TransportElement type 2
+                    description:
+                      type: Property
+                      value: TransportElement of limited TransportElement types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    TransportElement:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/TransportElement/model.yaml#/TransportElement

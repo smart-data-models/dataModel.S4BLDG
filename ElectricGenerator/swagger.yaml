@@ -1,52 +1,142 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ElectricGenerator: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/ElectricGenerator/model.yaml#/ElectricGenerator"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/ElectricGenerator/swagger.yaml
 info:
-  description:  |
-    An electric generator is an engine that is a machine for converting mechanical energy into electrical energy.
   title: ElectricGenerator
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ElectricGenerator
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/ElectricGenerator/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/ElectricGenerator/examples/example-normalized.jsonld"
+  description: An electric generator is an engine that is a machine for converting mechanical energy into electrical energy.
+  version: 0.0.1
+externalDocs:
+  description: ElectricGenerator data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/ElectricGenerator
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getElectricGeneratorEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ElectricGenerator
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ElectricGenerator'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/ElectricGenerator/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ElectricGenerator:544312b1-cba5-41a7-91d3-01a80a845a3f
+                    type: ElectricGenerator
+                    electricGeneratorEfficiency: 0.1422180140007665
+                    powerOutputMax: 0.9527461650607942
+                    startCurrentFactor: 0.1882397411007527
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:83f3202e-6ade-4865-8b18-97a89c83039b
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:a864b8bd-fbb6-405c-8fe3-3f9216da550e
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:a8d2e787-8753-475d-bb9e-b00178b72666
+                    - urn:ngsi-ld:System:492633e0-d09d-4bbd-8e27-6cffd4a15812
+                    - urn:ngsi-ld:System:0532ed14-155c-4cec-abde-6c3a6b76d38d
+                    hasManufacturer: ElectricGenerator Company Inc.
+                    hasModel: ElectricGenerator 0.1.2
+                    dateCreated: '2023-01-26T02:26:35Z'
+                    dateModified: '2023-01-25T19:17:56Z'
+                    source: Import
+                    name: ElectricGenerator
+                    alternateName: ElectricGenerator type 2
+                    description: ElectricGenerator of limited ElectricGenerator types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/ElectricGenerator/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ElectricGenerator:88a7d90c-e7c4-4992-8208-3f609cfcc5b7
+                    type: ElectricGenerator
+                    electricGeneratorEfficiency:
+                      type: Property
+                      unitCode: NA
+                      observedAt: '2023-01-26T02:32:40Z'
+                      value: 0.4869974917102381
+                    powerOutputMax:
+                      type: Property
+                      unitCode: J/s
+                      observedAt: '2023-01-26T12:53:37Z'
+                      value: 0.03888572751968955
+                    startCurrentFactor:
+                      type: Property
+                      unitCode: NA
+                      observedAt: '2023-01-26T00:03:03Z'
+                      value: 0.7547514570621776
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:d1cd24e4-7d36-48f5-b337-389d1725ba75
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:5b013e7e-fd90-47c1-a391-18e667674b22
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:2b07a5b3-b3e8-4ecd-bf39-24d0bb9fb3ae
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:2c8d3b81-ff97-414b-8564-b091305027ed
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:58205877-92cd-44d8-afc3-460860eebd7d
+                    hasManufacturer:
+                      type: Property
+                      value: ElectricGenerator Company Inc.
+                    hasModel:
+                      type: Property
+                      value: ElectricGenerator 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-26T02:39:56Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-26T05:19:07Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: ElectricGenerator
+                    alternateName:
+                      type: Property
+                      value: ElectricGenerator type 2
+                    description:
+                      type: Property
+                      value: ElectricGenerator of limited ElectricGenerator types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    ElectricGenerator:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/ElectricGenerator/model.yaml#/ElectricGenerator

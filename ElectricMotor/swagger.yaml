@@ -1,52 +1,176 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ElectricMotor: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/ElectricMotor/model.yaml#/ElectricMotor"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/ElectricMotor/swagger.yaml
 info:
-  description:  |
-    An electric motor is an engine that is a machine for converting electrical energy into mechanical energy.
   title: ElectricMotor
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ElectricMotor
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/ElectricMotor/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/ElectricMotor/examples/example-normalized.jsonld"
+  description: An electric motor is an engine that is a machine for converting electrical energy into mechanical energy.
+  version: 0.0.1
+externalDocs:
+  description: ElectricMotor data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/ElectricMotor
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getElectricMotorEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ElectricMotor
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ElectricMotor'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/ElectricMotor/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ElectricMotor:ea4bd048-a263-480d-be61-7de297bed540
+                    type: ElectricMotor
+                    electricMotorEfficiency: 0.36137565435400376
+                    frameSize: Awesome
+                    hasPartWinding: false
+                    isGuarded: false
+                    lockedRotorCurrent: 0.4948278478821372
+                    motorEnclosureType: target
+                    powerOutputMax: 0.5320055721976125
+                    startCurrentFactor: 0.7921279415808247
+                    startingTime: 0.7237739470818347
+                    teTime: 0.32577211564738595
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:b1cccba1-7a35-422c-aca4-800d8f462b00
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:a15795e2-b0d9-4ab0-863c-bc40e5e88fc6
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:24f05820-a94f-4c53-bd66-bcb5bc451ee4
+                    - urn:ngsi-ld:System:eb6a2613-cf69-4cdc-a958-b8f24903fc46
+                    - urn:ngsi-ld:System:594815c7-5dd7-4910-93ca-ee2579c87739
+                    hasManufacturer: ElectricMotor Company Inc.
+                    hasModel: ElectricMotor 0.1.2
+                    dateCreated: '2023-01-25T20:39:17.5806269+01:00'
+                    dateModified: '2023-01-25T18:24:24.0858451+01:00'
+                    source: Import
+                    name: ElectricMotor
+                    alternateName: ElectricMotor type 2
+                    description: ElectricMotor of limited ElectricMotor types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/ElectricMotor/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ElectricMotor:c4e91c91-12f4-4dc5-aaae-4c7644c8d9df
+                    type: ElectricMotor
+                    electricMotorEfficiency:
+                      type: Property
+                      unitCode: NA
+                      observedAt: '2023-01-26T08:26:24Z'
+                      value: 0.07012980187189011
+                    frameSize:
+                      type: Property
+                      value: Saint Martin
+                    hasPartWinding:
+                      type: Property
+                      value: false
+                    isGuarded:
+                      type: Property
+                      value: false
+                    lockedRotorCurrent:
+                      type: Property
+                      unitCode: A
+                      observedAt: '2023-01-26T10:56:17Z'
+                      value: 0.7593092722196552
+                    motorEnclosureType:
+                      type: Property
+                      value: Berkshire
+                    powerOutputMax:
+                      type: Property
+                      unitCode: J/s
+                      observedAt: '2023-01-26T08:12:29Z'
+                      value: 0.32215622178270653
+                    startCurrentFactor:
+                      type: Property
+                      unitCode: NA
+                      observedAt: '2023-01-26T06:44:33Z'
+                      value: 0.8565155734572442
+                    startingTime:
+                      type: Property
+                      unitCode: NA
+                      observedAt: '2023-01-26T08:12:12Z'
+                      value: 0.7168865515513289
+                    teTime:
+                      type: Property
+                      unitCode: NA
+                      observedAt: '2023-01-26T06:08:56Z'
+                      value: 0.2793471624901087
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:c89167bc-11d5-48cc-8cde-0ea875d76fe3
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:e8206186-a4b3-4030-80dc-a4e5ebe12ab4
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:20c42d2b-4216-458d-9ef0-a0fece28ca92
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:5418d44a-319c-46af-aa8a-83e59fb559e7
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:7baa4e2b-ac2d-4a9b-90a2-ef578b5091a7
+                    hasManufacturer:
+                      type: Property
+                      value: ElectricMotor Company Inc.
+                    hasModel:
+                      type: Property
+                      value: ElectricMotor 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-26T09:43:59Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-26T14:02:00Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: ElectricMotor
+                    alternateName:
+                      type: Property
+                      value: ElectricMotor type 2
+                    description:
+                      type: Property
+                      value: ElectricMotor of limited ElectricMotor types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    ElectricMotor:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/ElectricMotor/model.yaml#/ElectricMotor

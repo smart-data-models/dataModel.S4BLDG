@@ -1,52 +1,176 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Lamp: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Lamp/model.yaml#/Lamp"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/Lamp/swagger.yaml
 info:
-  description:  |
-    A lamp is an artificial light source such as a light bulb or tube.
   title: Lamp
-  version: "0.0."
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Lamp
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Lamp/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Lamp/examples/example-normalized.jsonld"
+  description: A lamp is an artificial light source such as a light bulb or tube.
+  version: 0.0.
+externalDocs:
+  description: Lamp data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/Lamp
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getLampEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Lamp
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Lamp'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/Lamp/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Lamp:732d4c91-579b-4ff8-b6f1-fcc429bcc3d7
+                    type: Lamp
+                    colorAppearance: Washington
+                    colorRenderingIndex: 0.8153696255721333
+                    colorTemperature: 0.09664075512365078
+                    contributedLuminousFlux: 0.9207573270583412
+                    lampBallastType: Cape
+                    lampCompensationType: systematic
+                    lampMaintenanceFactor: 0.4913004655459732
+                    lightEmitterNominalPower: 0.2998024622331251
+                    spectrumMax: 0.2518554879273158
+                    spectrumMin: 0.7386218055211833
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:eb3dae30-05b0-44ba-8c58-172cd5f7b96e
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:5b981637-1f0e-41ac-b72d-4bc21f2bb629
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:66da3c56-f167-4dd1-8691-9fea4013aa22
+                    - urn:ngsi-ld:System:1cab8165-219d-49db-823b-5eae961620c5
+                    - urn:ngsi-ld:System:76285f6c-9a86-48a1-94dd-e379a4fe4394
+                    hasManufacturer: Lamp Company Inc.
+                    hasModel: Lamp 0.1.2
+                    dateCreated: '2023-01-25T18:30:26Z'
+                    dateModified: '2023-01-25T16:57:18Z'
+                    source: Import
+                    name: Lamp
+                    alternateName: Lamp type 2
+                    description: Lamp of limited Lamp types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/Lamp/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Lamp:a14c597e-ec02-4db5-aad5-6107d6435015
+                    type: Lamp
+                    colorAppearance:
+                      type: Property
+                      value: card
+                    colorRenderingIndex:
+                      type: Property
+                      value: 0.6745960848595047
+                    colorTemperature:
+                      type: Property
+                      unitCode: K
+                      observedAt: '2023-01-26T05:53:48Z'
+                      value: 0.03839635886669124
+                    contributedLuminousFlux:
+                      type: Property
+                      unitCode: Steradian
+                      observedAt: '2023-01-26T12:44:07Z'
+                      value: 0.43828304543957874
+                    lampBallastType:
+                      type: Property
+                      value: mobile
+                    lampCompensationType:
+                      type: Property
+                      value: seize
+                    lampMaintenanceFactor:
+                      type: Property
+                      unitCode: NA
+                      observedAt: '2023-01-26T06:20:56Z'
+                      value: 0.035996560482205564
+                    lightEmitterNominalPower:
+                      type: Property
+                      unitCode: J/s
+                      observedAt: '2023-01-25T17:44:26Z'
+                      value: 0.3144630350336074
+                    spectrumMax:
+                      type: Property
+                      unitCode: NA
+                      observedAt: '2023-01-25T17:43:19Z'
+                      value: 0.5533105661727246
+                    spectrumMin:
+                      type: Property
+                      unitCode: NA
+                      observedAt: '2023-01-25T16:58:44Z'
+                      value: 0.3399337921412814
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:550d9127-0996-4282-af73-1a7cbef3bee7
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:6fc10ce2-d07f-4837-9104-c17e7b33b812
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:a76465e2-2473-4048-849b-8f59eb40e19e
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:eaa2ffb0-4ea6-4904-a271-01c8cb171034
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:dc605242-4054-4fc8-89ba-8bce59724d02
+                    hasManufacturer:
+                      type: Property
+                      value: Lamp Company Inc.
+                    hasModel:
+                      type: Property
+                      value: Lamp 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-25T21:41:50Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-25T17:39:08Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: Lamp
+                    alternateName:
+                      type: Property
+                      value: Lamp type 2
+                    description:
+                      type: Property
+                      value: Lamp of limited Lamp types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    Lamp:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/Lamp/model.yaml#/Lamp

@@ -1,52 +1,124 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ProtectiveDevice: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/ProtectiveDevice/model.yaml#/ProtectiveDevice"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/ProtectiveDevice/swagger.yaml
 info:
-  description:  |
-    A protective device breaks an electrical circuit when a stated electric current that passes through it is exceeded.  A protective device provides protection against electrical current only (not as a general protective device). It may be used to represent the complete set of elements including both the tripping unit and the breaking unit that provide the protection. This may be particularly useful at earlier stages of design where the approach to breaking the electrical supply may be determined but the method of tripping may not. Alternatively, this entity may be used to specifically represent the breaking unit alone (in which case the tripping unit will also be specifically identified). This entity is specific to dedicated protective devices and excludes electrical outlets that may have circuit protection.
   title: ProtectiveDevice
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ProtectiveDevice
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/ProtectiveDevice/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/ProtectiveDevice/examples/example-normalized.jsonld"
+  description: A protective device breaks an electrical circuit when a stated electric current that passes through it is exceeded.  A protective device provides protection against electrical current only (not as a general protective device). It may be used to represent the complete set of elements including both the tripping unit and the breaking unit that provide the protection. This may be particularly useful at earlier stages of design where the approach to breaking the electrical supply may be determined but the method of tripping may not. Alternatively, this entity may be used to specifically represent the breaking unit alone (in which case the tripping unit will also be specifically identified). This entity is specific to dedicated protective devices and excludes electrical outlets that may have circuit protection.
+  version: 0.0.1
+externalDocs:
+  description: ProtectiveDevice data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/ProtectiveDevice
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getProtectiveDeviceEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ProtectiveDevice
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ProtectiveDevice'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/ProtectiveDevice/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ProtectiveDevice:7529747f-e840-42d6-8794-1e31d5c8f4bd
+                    type: ProtectiveDevice
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:149baf65-6f87-4c1f-a31f-80566e6fde2c
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:65c9a5fe-3dc0-4883-b7dd-de857d5c809a
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:84794173-552c-4458-b8ec-781f59f30228
+                    - urn:ngsi-ld:System:ba27e49b-76a2-467d-9dd7-fce64cf54091
+                    - urn:ngsi-ld:System:5c82b494-78a3-44bb-a141-a113d9686244
+                    hasManufacturer: ProtectiveDevice Company Inc.
+                    hasModel: ProtectiveDevice 0.1.2
+                    dateCreated: '2023-01-25T18:23:44Z'
+                    dateModified: '2023-01-25T20:32:08Z'
+                    source: Import
+                    name: ProtectiveDevice
+                    alternateName: ProtectiveDevice type 2
+                    description: ProtectiveDevice of limited ProtectiveDevice types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/ProtectiveDevice/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ProtectiveDevice:63885d6a-42a7-434d-8326-a3dfff3a24fc
+                    type: ProtectiveDevice
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:ea32d5f5-52d7-46af-b356-3fa33378abea
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:7ddefde6-3dd2-468c-9265-66a808005d66
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:9709b468-6a25-4aa8-9bcd-ba1e762b32a9
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:27f05a2e-9116-4543-9fa5-266e156b2e3f
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:b382d37d-6465-4a08-b4eb-7b931be90246
+                    hasManufacturer:
+                      type: Property
+                      value: ProtectiveDevice Company Inc.
+                    hasModel:
+                      type: Property
+                      value: ProtectiveDevice 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-26T11:23:37Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-26T00:36:35Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: ProtectiveDevice
+                    alternateName:
+                      type: Property
+                      value: ProtectiveDevice type 2
+                    description:
+                      type: Property
+                      value: ProtectiveDevice of limited ProtectiveDevice types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    ProtectiveDevice:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/ProtectiveDevice/model.yaml#/ProtectiveDevice

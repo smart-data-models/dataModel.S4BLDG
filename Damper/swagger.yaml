@@ -1,52 +1,234 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Damper: 
-      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Damper/model.yaml#/Damper"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.S4BLDG/Damper/swagger.yaml
 info:
-  description:  |
-    A damper typically participates in an HVAC duct distribution system and is used to control or modulate the flow of air.
   title: Damper
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Damper
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Damper/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.S4BLDG/Damper/examples/example-normalized.jsonld"
+  description: A damper typically participates in an HVAC duct distribution system and is used to control or modulate the flow of air.
+  version: 0.0.1
+externalDocs:
+  description: Damper data model
+  url: https://github.com/smart-data-models/dataModel.S4BLDG/tree/master/Damper
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getDamperEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Damper
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Damper'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/Damper/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Damper:65c94159-bfe6-416d-b02c-283479048fe3
+                    type: Damper
+                    airFlowRateMax: 0.5927918101987754
+                    bladeAction: Belize Dollar
+                    bladeEdge: frictionless
+                    bladeShape: intermediate
+                    bladeThickness: 0.5665758025960763
+                    closeOffRating: 0.8924252696459434
+                    faceArea: 0.45839947738381925
+                    frameDepth: 0.6687870848219263
+                    frameThickness: 0.6594470368135407
+                    frameType: Ergonomic
+                    leakageFullyClosed: 0.052627216627954665
+                    nominalAirFlowRate: 0.7333602290466408
+                    numberOfBlades: 0.3476917428528077
+                    openPressureDrop: 0.8991384789588308
+                    operation: Implemented
+                    operationMode: supply
+                    operationTemperatureMax: 0.07772736087657628
+                    operationTemperatureMin: 0.4857292385786113
+                    orientation: reboot
+                    temperatureRating: 0.4909792118139581
+                    workingPressureMax: 0.10839736205746486
+                    isContainedInBuildingSpace: urn:ngsi-ld:BuildingSpace:c25bebe3-d546-4942-be72-9468ce218070
+                    isContainedInPhysicalObject: urn:ngsi-ld:PhysicalObject:326da1c1-440d-4200-b598-a84e3bf5fdc1
+                    isSubSystemOf:
+                    - urn:ngsi-ld:System:007e61a9-027a-4662-a7a0-1e9e48f57886
+                    - urn:ngsi-ld:System:59945456-4e66-4c84-b637-7c771479a9f3
+                    - urn:ngsi-ld:System:023e0706-8d3d-411b-9e97-994a870341cd
+                    hasManufacturer: Damper Company Inc.
+                    hasModel: Damper 0.1.2
+                    dateCreated: '2023-01-25T18:10:59Z'
+                    dateModified: '2023-01-26T07:49:53Z'
+                    source: Import
+                    name: Damper
+                    alternateName: Damper type 2
+                    description: Damper of limited Damper types
+                    dataProvider: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.S4BLDG/Damper/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Damper:99cb9b35-5f17-4e4d-89bb-e9d7bb88c2ba
+                    type: Damper
+                    airFlowRateMax:
+                      type: Property
+                      unitCode: m3/s
+                      observedAt: '2023-01-26T10:15:08Z'
+                      value: 0.46010915943742847
+                    bladeAction:
+                      type: Property
+                      value: microchip
+                    bladeEdge:
+                      type: Property
+                      value: Village
+                    bladeShape:
+                      type: Property
+                      value: Netherlands Antillian Guilder
+                    bladeThickness:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-25T21:36:37Z'
+                      value: 0.5214778377905084
+                    closeOffRating:
+                      type: Property
+                      unitCode: N/m2
+                      observedAt: '2023-01-25T18:21:40Z'
+                      value: 0.8241451329002358
+                    faceArea:
+                      type: Property
+                      unitCode: m2
+                      observedAt: '2023-01-25T20:36:04Z'
+                      value: 0.6197704906516315
+                    frameDepth:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-26T14:05:58Z'
+                      value: 0.19371235604272175
+                    frameThickness:
+                      type: Property
+                      unitCode: mm
+                      observedAt: '2023-01-25T21:48:43Z'
+                      value: 0.630746648821536
+                    frameType:
+                      type: Property
+                      value: SAS
+                    leakageFullyClosed:
+                      type: Property
+                      unitCode: m3/s
+                      observedAt: '2023-01-25T21:59:27Z'
+                      value: 0.8430168839934075
+                    nominalAirFlowRate:
+                      type: Property
+                      unitCode: m3/s
+                      observedAt: '2023-01-26T06:30:50Z'
+                      value: 0.8419372074040988
+                    numberOfBlades:
+                      type: Property
+                      value: 0.2730424937241438
+                    openPressureDrop:
+                      type: Property
+                      unitCode: N/m2
+                      observedAt: '2023-01-26T04:03:50Z'
+                      value: 0.25493844227297535
+                    operation:
+                      type: Property
+                      value: partnerships
+                    operationMode:
+                      type: Property
+                      value: exhaust
+                    operationTemperatureMax:
+                      type: Property
+                      unitCode: K
+                      observedAt: '2023-01-25T22:15:50Z'
+                      value: 0.4402985682699154
+                    operationTemperatureMin:
+                      type: Property
+                      unitCode: K
+                      observedAt: '2023-01-26T11:49:40Z'
+                      value: 0.0015019955460002787
+                    orientation:
+                      type: Property
+                      value: Metrics
+                    temperatureRating:
+                      type: Property
+                      unitCode: K
+                      observedAt: '2023-01-25T16:28:22Z'
+                      value: 0.6012606116766228
+                    workingPressureMax:
+                      type: Property
+                      unitCode: N/m2
+                      observedAt: '2023-01-26T09:39:16Z'
+                      value: 0.320862748056973
+                    isContainedInBuildingSpace:
+                      type: Relationship
+                      object: urn:ngsi-ld:BuildingSpace:573f5e7a-806c-4deb-878c-365ef09fe4d2
+                    isContainedInPhysicalObject:
+                      type: Relationship
+                      object: urn:ngsi-ld:PhysicalObject:0cbecfb0-1008-4c54-99f6-510fba847457
+                    isSubSystemOf:
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:972e3b8b-9613-4b3a-a798-f3e56587d999
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:0d09725f-1468-4352-92e9-39d0b647a683
+                    - type: Relationship
+                      object: urn:ngsi-ld:System:0c5bf106-93a0-4eb9-a15d-a0d834088c94
+                    hasManufacturer:
+                      type: Property
+                      value: Damper Company Inc.
+                    hasModel:
+                      type: Property
+                      value: Damper 0.1.2
+                    dateCreated:
+                      type: Property
+                      value: '2023-01-26T10:37:53Z'
+                    dateModified:
+                      type: Property
+                      value: '2023-01-26T10:42:54Z'
+                    source:
+                      type: Property
+                      value: Import
+                    name:
+                      type: Property
+                      value: Damper
+                    alternateName:
+                      type: Property
+                      value: Damper type 2
+                    description:
+                      type: Property
+                      value: Damper of limited Damper types
+                    dataProvider:
+                      type: Property
+                      value: IFC file
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.S4BLDG/master/context.jsonld
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+components:
+  schemas:
+    Damper:
+      $ref: https://smart-data-models.github.io/dataModel.S4BLDG/Damper/model.yaml#/Damper
